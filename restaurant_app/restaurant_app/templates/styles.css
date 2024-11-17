@@ -1,0 +1,146 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+.first, .second, .third {
+    height: 100vh;
+}
+
+.first {
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    padding: 2rem;
+    position: relative;
+}
+.logo {
+    text-align: left;
+    font-size: 2rem;
+    opacity: 0.5;
+    color: white;
+    font-weight: bold;
+    margin: 0;
+}
+
+.nav-bar ul {
+    display: flex;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    list-style: none;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.nav-bar ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    background-color: #C5CBE3;
+    background-clip: padding-box;
+    border-radius: 20px;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.first-text{
+    background-color: #C5CBE3;
+    background-clip: padding-box;
+    margin: 0.5rem;
+    border: none;
+    padding: 0.1rem 0.1rem;
+    border-radius: 20px;
+    opacity: 0.7;
+}
+.first-text h1 {
+    font-size: 3rem;
+}
+.highlight {
+    color: #D79922;
+}
+.first-text p {
+    font-size: 1.5rem;
+}
+
+.first-buttons button {
+    background-color: #C5CBE3;
+    background-clip: padding-box;
+    border-radius: 20px;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+.first button a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+/* second screen */
+.second {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background-color: #4056A1;
+}
+
+.second-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 3px;
+    max-width: 750px; 
+    width: 100%; 
+    margin: auto;
+}
+
+.second-img {
+    width: 80%;
+    border-radius: 20px;
+    display: block; 
+    margin: 0 auto;
+}
+
+.second-text {
+    width: 80%;
+    background-color: #EFE2BA;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+}
+
+/* third screen */
+.third {
+    text-align: center;
+    padding: 2rem 1rem;
+    background-color: #4056A1;
+    color: white
+}
+.line {
+    text-align: center;
+    width: 70%;
+    height: 3px;
+    background-color: #D79922;
+    margin: 20px auto;
+}
+.third img {
+    max-width: 80%;
+    border-radius: 1rem;
+}
+
+/* Footer */
+footer {
+    background-color: #D79922;
+    text-align: center;
+    padding: 20px;
+}
