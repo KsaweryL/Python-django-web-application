@@ -1,0 +1,53 @@
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<link rel="stylesheet" href="{% static 'mainView.css'%}">
+
+<h1>Tu kej bedzie widok do rezerwacji</h1>
+
+<a href = "addTable">add table</a>
+
+<div class="container">
+    {% for table in tables %}
+        <div class="row">
+            <div class="col-md-2">
+                <p>{{table.name}} </p>
+                <p>size: {{table.size}}</p>
+            </div>
+            <div class="col-md-10 reservation">
+                <a href = "addReservation">add reservation</a>
+                <div class="row date-row">
+                    <div class="col-sm">
+                        <p>Date:</p>
+                    </div>
+                    {% for date, weekday in dates %}
+                        <div class="col-sm">
+                            <p>{{date}}</p>
+                            <p>{{weekday}}</p>
+                        </div>                    
+                    {% endfor %}
+                </div>
+                <div class="row reservation-row">
+                    <div class="col-sm">
+                        <p>Reserved</p>
+                        <p>hours:</p>
+                    </div>
+                    {% for date, weekday in dates %}
+                        <div class="col-sm">
+                            {% for reservation in reservations %}
+                                {% if reservation.date == date %}
+                                    <a href="/reservation/editReservation/{{reservation.id}}">
+                                        <p>{{reservation.start_hour}} - {{reservation.end_hour}}</p>
+                                    </a>
+                                    
+                                {% endif %}
+                            {% endfor %}
+                        </div>                    
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
