@@ -11,7 +11,7 @@ def mainView(request):
     days = [((startDate + timedelta(days=i)).strftime("%d-%m-%Y"), (startDate + timedelta(days=i)).strftime("%A"))
         for i in range(7)]
 
-    reservations = Reservation.objects.all()
+    reservations = Reservation.objects.all().order_by('start_hour')
 
     for reservation in reservations:
         reservation.date = reservation.date.strftime("%d-%m-%Y")
@@ -34,15 +34,15 @@ def addTable(request):
     return render(request, 'addTable.html', {'form': form})
 
 
-
-def addReservation(request):
+def addReservation(request, id = 1):
     if request.method == 'POST':
         form = ReservationForm(request.POST)  # Include request.FILES to handle file uploads
         if form.is_valid():
             form.save()
             return redirect('mainView')  # Redirect to some view after saving
     else:
-        form = ReservationForm()
+        table = get_object_or_404(Table, id=id)
+        form = ReservationForm(initial={'table': table})
     return render(request, 'addReservation.html', {'form': form})
 
 

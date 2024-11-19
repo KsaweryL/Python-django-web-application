@@ -6,41 +6,55 @@
 
 <h1>Tu kej bedzie widok do rezerwacji</h1>
 
-<a href = "addTable">add table</a>
-
 <div class="container">
+    <div class = "link marleft" onclick="window.location.href = '/reservation/addTable/';">
+        <p>add table</p>
+    </div>
     {% for table in tables %}
-        <div class="row">
-            <div class="col-md-2">
-                <p>{{table.name}} </p>
-                <p>size: {{table.size}}</p>
+        <div class="row marrig">
+            <div class="col-md-3 table-container">
+                {% if table.size == 2 %}
+                    <div class="table-for-2">
+                        <p>{{table.name}} </p>
+                        <p>size: {{table.size}}</p>
+                    </div>
+                {% else %}
+                    <div class="table-for-4">
+                        <p>{{table.name}} </p>
+                        <p>size: {{table.size}}</p>
+                    </div>
+                {% endif %}
             </div>
-            <div class="col-md-10 reservation">
-                <a href = "addReservation">add reservation</a>
+            <div class="col-md-9 reservation">
+                <div class="container link-cont">
+                    <div class="link fr" onclick="window.location.href = '/reservation/addReservation/'+'{{table.id}}';">
+                        <p>add reservation</p>
+                    </div>
+                </div>
+                
                 <div class="row date-row">
-                    <div class="col-sm">
+                    <div class="col-sm mar-neg">
                         <p>Date:</p>
                     </div>
                     {% for date, weekday in dates %}
-                        <div class="col-sm">
-                            <p>{{date}}</p>
+                        <div class="col-sm date-block">
                             <p>{{weekday}}</p>
+                            <p>{{date}}</p>
                         </div>                    
                     {% endfor %}
                 </div>
                 <div class="row reservation-row">
-                    <div class="col-sm">
+                    <div class="col-sm mar-neg">
                         <p>Reserved</p>
                         <p>hours:</p>
                     </div>
                     {% for date, weekday in dates %}
-                        <div class="col-sm">
+                        <div class="col-sm reservation-col">
                             {% for reservation in reservations %}
-                                {% if reservation.date == date %}
-                                    <a href="/reservation/editReservation/{{reservation.id}}">
+                                {% if reservation.date == date and reservation.table == table %}
+                                    <div class="link-2" onclick="window.location.href = '/reservation/editReservation/'+'{{reservation.id}}';">
                                         <p>{{reservation.start_hour}} - {{reservation.end_hour}}</p>
-                                    </a>
-                                    
+                                    </div>                                  
                                 {% endif %}
                             {% endfor %}
                         </div>                    
