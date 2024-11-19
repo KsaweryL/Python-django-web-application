@@ -9,6 +9,23 @@ from .forms import IngredientForm
 def view_food_test(request):
     return HttpResponse("Test")
 
+def render_ingredients_table(request):
+
+    ingredients = Ingredient.objects.all()
+
+    # Filtering by category if a query parameter is provided
+    category_filter = request.GET.get('category')
+    if category_filter:
+        ingredients = ingredients.filter(category__name__icontains=category_filter)
+
+    # Filtering by name if a query parameter is provided
+    name_filter = request.GET.get('name')
+    if name_filter:
+        ingredients = ingredients.filter(name__icontains=name_filter)
+    
+    context = {'ingredients': ingredients}
+    return render(request, 'food/ingredients/index.html', context)
+
 # @login_required
 def view_ingredients(request):
 
@@ -17,13 +34,9 @@ def view_ingredients(request):
         if action == 'add-new-ingredient':
                 return redirect('add_ingredient')
         else:
-            ingredients = Ingredient.objects.all()
-            context = {'ingredients': ingredients}
-            return render(request, 'food/ingredients/index.html', context)
+            return render_ingredients_table(request)
     else:
-        ingredients = Ingredient.objects.all()
-        context = {'ingredients': ingredients}
-        return render(request, 'food/ingredients/index.html', context)
+        return render_ingredients_table(request)
 
 def add_ingredient(request):
     if request.method == 'POST':

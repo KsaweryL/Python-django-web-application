@@ -1,8 +1,24 @@
+<h1>Ingredient list</h1>
+
+<!-- Filter Forms -->
+<form method="get">
+    <label for="category">Filter by category:</label>
+    <input type="text" id="category" name="category" value="{{ request.GET.category }}">
+    <br>
+    <label for="category">Filter by name:</label>
+    <input type="text" id="name" name="name" value="{{ request.GET.name }}">
+    <br>
+    <button type="submit">Filter</button>
+</form>
+
 {% if ingredients %}
 <ul>
 {% for n in ingredients %}
-<li><a href="/food/ingredients/{{ n.id }}/">{{ n.name }}</a></li>
-Currently in stock: {{ n.stock }}
+    <li><a href="/food/ingredients/{{ n.id }}/">{{ n.name }} - {{ n.category.name }}</a></li>
+    Currently in stock: {{ n.stock }}
+    {% if n.measuringMethod != None %}
+    {{ n.measuringMethod }}
+    {% endif %}
 {% endfor %}
 </ul>
 {% else %}
