@@ -1,0 +1,11 @@
+<form method="POST">
+    {% csrf_token %}
+    <h3>Select Meals for your Order:</h3>
+    {% for meal in meals %}
+        <label>
+            <input type="checkbox" name="meal_ids" value="{{ meal.id }}">
+            {{ meal.name }}
+        </label><br>
+    {% endfor %}
+    <button type="submit">Place Order</button>
+</form>
