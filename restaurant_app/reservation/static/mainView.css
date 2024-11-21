@@ -6,6 +6,12 @@
 body{
     background-color: var(--Ewa-dark-blue);
 }
+
+h1 {
+    color:  #FFEFC6;
+    text-align: center;
+}
+
 .container {
     background-color: #FFEFC6;
     border-radius: 50px;
@@ -50,10 +56,17 @@ body{
         color:  var(--Ewa-dark-blue);
         width: fit-content;
         padding: 0px 10px;
-        border-radius: 10px;
+        border-radius: 8px;
         margin: 10px;
         p {
             margin-bottom: 2px;
+        }
+        &.add-table-btn{
+            padding: 4px 10px;
+            background-color: #D79922;
+            p {
+                font-size: 18px;
+            }
         }
     }
 
@@ -103,17 +116,26 @@ body{
         overflow: hidden;
     }
 
-    .mar-neg {
+    .date-text-col {
         margin-right: -20px;
         p {
             margin-bottom: 5px;
             font-size: 20px;
         }
+        padding-left: 0px;
     }
 
     .marrig {
         margin-right: 20px;
         margin-bottom: 30px;
+    }
+
+    .arrow-cont {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        padding: 0px;
     }
 
 }

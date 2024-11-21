@@ -1,5 +1,7 @@
 from django import forms
 from .models import Reservation, Table
+from pprint import pprint
+from inspect import getmembers
 
 
 class TableForm(forms.ModelForm):
@@ -22,13 +24,20 @@ class ReservationForm(forms.ModelForm):
         cleaned_data = super().clean()
         start_hour = cleaned_data.get('start_hour')
         end_hour = cleaned_data.get('end_hour')
+        id =cleaned_data.get('table')
         reservations = Reservation.objects.all().filter(date=self.cleaned_data.get('date'))
-        reservations.filter(table = self.cleaned_data.get('table'))
 
         for reservation in reservations:
             for i in range(end_hour-start_hour):
-                if  i + start_hour > reservation.start_hour and i + start_hour < reservation.end_hour:
+                if  i + start_hour > reservation.start_hour and i + start_hour < reservation.end_hour and reservation.table == id:
                     raise forms.ValidationError("There already exists reservation for those hours")
             
 
         return cleaned_data
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['autocomplete'] = 'off'
+
+    

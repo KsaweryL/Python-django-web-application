@@ -5,9 +5,10 @@ from datetime import datetime, timedelta
 
 # Create your views here.
 def mainView(request):
+    page = int(request.GET.get('page', 0)) 
     currentDate = datetime.now().date()
     daysToMonday = currentDate.weekday()  # Monday is 0, Sunday is 6
-    startDate = currentDate - timedelta(days=daysToMonday)
+    startDate = currentDate - timedelta(days=daysToMonday) + timedelta(days=page*7)
     days = [((startDate + timedelta(days=i)).strftime("%d-%m-%Y"), (startDate + timedelta(days=i)).strftime("%A"))
         for i in range(7)]
 
@@ -18,7 +19,7 @@ def mainView(request):
 
     tables = Table.objects.all()
 
-    context = {'reservations': reservations, 'tables': tables, 'dates': days}
+    context = {'reservations': reservations, 'tables': tables, 'dates': days, 'page': page + 1, 'pageprev': page -1}
     
     return render(request,'mainView.html', context)
 
@@ -36,14 +37,14 @@ def addTable(request):
 
 def addReservation(request, id = 1):
     if request.method == 'POST':
-        form = ReservationForm(request.POST)  # Include request.FILES to handle file uploads
+        form = ReservationForm(request.POST)
         if form.is_valid():
             form.save()
             return redirect('mainView')  # Redirect to some view after saving
     else:
         table = get_object_or_404(Table, id=id)
         form = ReservationForm(initial={'table': table})
-    return render(request, 'addReservation.html', {'form': form})
+    return render(request, 'addReservation.html', {'form': form, 'id': id})
 
 
 def editReservation(request, id):

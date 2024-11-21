@@ -3,11 +3,12 @@
 {% bootstrap_css %}
 {% bootstrap_javascript %}
 <link rel="stylesheet" href="{% static 'mainView.css'%}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-<h1>Tu kej bedzie widok do rezerwacji</h1>
+<h1>Reservation Management System</h1>
 
 <div class="container">
-    <div class = "link marleft" onclick="window.location.href = '/reservation/addTable/';">
+    <div class = "link marleft add-table-btn" onclick="window.location.href = '/reservation/addTable/';">
         <p>add table</p>
     </div>
     {% for table in tables %}
@@ -33,8 +34,15 @@
                 </div>
                 
                 <div class="row date-row">
-                    <div class="col-sm mar-neg">
+                    <div class="col-sm date-text-col">
                         <p>Date:</p>
+                    </div>
+                    <div class="col-xs arrow-cont">
+                        {% if page > 1 %}
+                            <div onclick="window.location.href = '/reservation?page='+'{{pageprev}}';">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        {% endif %}
                     </div>
                     {% for date, weekday in dates %}
                         <div class="col-sm date-block">
@@ -42,9 +50,17 @@
                             <p>{{date}}</p>
                         </div>                    
                     {% endfor %}
+                    <div class="col-xs arrow-cont">
+                        {% if page < 4 %}
+                            <div onclick="window.location.href = '/reservation?page='+'{{page}}';">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </div>
+                        {% endif %}
+                        
+                    </div>
                 </div>
                 <div class="row reservation-row">
-                    <div class="col-sm mar-neg">
+                    <div class="col-sm date-text-col">
                         <p>Reserved</p>
                         <p>hours:</p>
                     </div>
