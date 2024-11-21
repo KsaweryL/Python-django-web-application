@@ -30,6 +30,7 @@ h1 {
             aspect-ratio: 1 / 1;
             padding: 30px 0;
             max-height: 70%;
+
             p {
                 text-align: center;
                 color: white;
@@ -44,6 +45,7 @@ h1 {
             aspect-ratio: 1 / 1;
             padding: 43px 0;
             max-height: 80%;
+
             p {
                 text-align: center;
                 color: white;
@@ -55,19 +57,22 @@ h1 {
         background-color: #C5CBE3; 
         color:  var(--Ewa-dark-blue);
         width: fit-content;
+        border: none !important;
         padding: 0px 10px;
         border-radius: 8px;
-        margin: 10px;
-        p {
-            margin-bottom: 2px;
+
+        &:hover {
+            background-color: #989eb7;
         }
+
         &.add-table-btn{
             padding: 4px 10px;
             background-color: #D79922;
-            p {
-                font-size: 18px;
+
+            &:hover {
+                background-color: #ba831e;
             }
-        }
+        }        
     }
 
     .link-2 {
@@ -75,13 +80,16 @@ h1 {
         color:  white;
         width: fit-content;
         padding: 0px 10px;
+        border: none;
         border-radius: 5px;
-        p {
-            margin-bottom: 5px;
-            font-size: 12px;
-        }
+        margin-bottom: 5px;
+        font-size: 12px;
         margin: auto;
         margin-top: 5px;
+
+        &:hover {
+            background-color: #d6341b;
+        }
     }
 
     .date-row {
@@ -96,8 +104,9 @@ h1 {
         border-color: var(--Ewa-dark-blue);
     }
 
-    .fr {
+    .add-reservation-btn {
         float: right !important;
+        margin-bottom: 10px;
     }
 
     .marleft {
@@ -106,23 +115,24 @@ h1 {
 
     .date-block {
         text-align: center;
+
         p {
             margin-bottom: 5px;
         }
     }
 
     .link-cont {
-        padding: 0px;
         overflow: hidden;
     }
 
     .date-text-col {
         margin-right: -20px;
+        padding-left: 0px;
+
         p {
             margin-bottom: 5px;
             font-size: 20px;
         }
-        padding-left: 0px;
     }
 
     .marrig {
@@ -136,6 +146,11 @@ h1 {
         align-items: center;
         width: fit-content;
         padding: 0px;
+    }
+
+    .button-holder {
+        width: fit-content;
+        height: fit-content;
     }
 
 }

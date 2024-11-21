@@ -8,8 +8,8 @@
 <h1>Reservation Management System</h1>
 
 <div class="container">
-    <div class = "link marleft add-table-btn" onclick="window.location.href = '/reservation/addTable/';">
-        <p>add table</p>
+    <div class = "marleft button-holder" onclick="window.location.href = '/reservation/addTable/';">
+        <button class = "link add-table-btn">add table</button>
     </div>
     {% for table in tables %}
         <div class="row marrig">
@@ -28,8 +28,8 @@
             </div>
             <div class="col-md-9 reservation">
                 <div class="container link-cont">
-                    <div class="link fr" onclick="window.location.href = '/reservation/addReservation/'+'{{table.id}}';">
-                        <p>add reservation</p>
+                    <div class="link add-reservation-btn button-holder" onclick="window.location.href = '/reservation/addReservation/'+'{{table.id}}';">
+                        <button class="link">add reservation</button>
                     </div>
                 </div>
                 
@@ -68,8 +68,8 @@
                         <div class="col-sm reservation-col">
                             {% for reservation in reservations %}
                                 {% if reservation.date == date and reservation.table == table %}
-                                    <div class="link-2" onclick="window.location.href = '/reservation/editReservation/'+'{{reservation.id}}';">
-                                        <p>{{reservation.start_hour}} - {{reservation.end_hour}}</p>
+                                    <div class="btn-holder" onclick="window.location.href = '/reservation/editReservation/'+'{{reservation.id}}';">
+                                        <button class="link-2">{{reservation.start_hour}} - {{reservation.end_hour}}</button>
                                     </div>                                  
                                 {% endif %}
                             {% endfor %}
