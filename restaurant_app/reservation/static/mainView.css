@@ -21,6 +21,7 @@ h1 {
         display: flex;
         justify-content: center;
         align-items: center;
+        margin-top: 10px;
 
         .table-for-2 {
             background-color: var(--Ewa-dark-blue);

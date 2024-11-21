@@ -9,6 +9,10 @@ class TableForm(forms.ModelForm):
         model = Table  # Specify the model the form is based on
         fields = ['name', 'size']  # Specify which fields to include in the form
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs['autocomplete'] = 'off'
 
 
 class ReservationForm(forms.ModelForm):
