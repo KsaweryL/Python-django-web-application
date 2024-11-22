@@ -1,0 +1,32 @@
+{% load static%}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="{% static 'script.js' %}" defer></script>
+</head>
+<body>
+
+<header class="first" style="background-image: url('{% static 'pierogi.jpg' %}');">
+        <h1 class="logo">Polish'ed</h1>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="{% url 'index' %}">Home</a></li>
+            </ul>
+        </nav>
+        <div class="first-text"> <!--change class MAYBE-->
+            <p>Login:</p>
+            <p>Password:</p>
+        </div>
+        <div class="first-buttons">
+            <button class="left-button"><a href="#"><a>Log in</a></button> <!--TO CHANGE-->
+            <button onclick="location.href='/'" class="left-button"><a>Return to the Main Page</a></button>
+        </div>
+     </header>
+     <footer>
+        <p>Designed by: the best team ever!</p>
+    </footer>
+</body>
+</html>

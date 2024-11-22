@@ -125,7 +125,7 @@ body, html {
 
 /* third screen */
 .third {
-    height: 100vh;
+    height: 50vh;
     text-align: center;
     padding: 2rem 1rem;
     background-color: #4056A1;
@@ -139,7 +139,7 @@ body, html {
     margin: 20px auto;
 }
 .third img {
-    max-width: 80%;
+    max-width: 100%;
     border-radius: 1rem;
 }
 
@@ -228,6 +228,7 @@ footer {
     width: 80%;
     margin: 0 auto;
     padding: 20px 0;
+    color: #fff;
 }
 
 .menu-nav ul {
@@ -243,14 +244,13 @@ footer {
     margin-right: 30px;
     padding: 10px;
     cursor: pointer;
-    color: #ffffff;
     font-size: 18px;
     position: relative;
 }
 
 .menu-nav ul li.active {
     font-weight: bold;
-    color: #d4af37; /* Gold color for active tab */
+    color: #d4af37;
 }
 
 .menu-nav ul li.active::after {
@@ -271,18 +271,15 @@ footer {
 .menu-item {
     display: flex;
     justify-content: space-between;
-    border-bottom: 1px solid #ffffff;
     padding: 20px 0;
 }
 
 .menu-item-title {
-    flex: 1;
     font-size: 18px;
 }
 
 .menu-item-title h3 {
     margin: 0;
-    font-weight: bold;
 }
 
 .menu-item-title span {
@@ -295,5 +292,9 @@ footer {
     margin-left: 20px;
     font-size: 16px;
     line-height: 1.5;
-    color: #dcdcdc;
+}
+/*Login page*/
+.login-text {
+    margin-left: 10px;
+    font-size: 1.5rem;
 }

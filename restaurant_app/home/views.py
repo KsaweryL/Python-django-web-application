@@ -5,3 +5,6 @@ def index(request):
 
 def menu(request):
     return render(request, 'menu.html')
+
+def login(request):
+    return render(request, 'login.html')
