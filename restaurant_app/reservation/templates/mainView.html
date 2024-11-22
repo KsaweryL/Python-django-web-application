@@ -15,12 +15,12 @@
         <div class="row marrig">
             <div class="col-md-3 table-container">
                 {% if table.size == 2 %}
-                    <div class="table-for-2">
+                    <div class="table-for-2" onclick="window.location.href = '/reservation/editTable/'+'{{table.id}}';">
                         <p>{{table.name}} </p>
                         <p>size: {{table.size}}</p>
                     </div>
                 {% else %}
-                    <div class="table-for-4">
+                    <div class="table-for-4" onclick="window.location.href = '/reservation/editTable/'+'{{table.id}}';">
                         <p>{{table.name}} </p>
                         <p>size: {{table.size}}</p>
                     </div>

@@ -14,6 +14,13 @@ class TableForm(forms.ModelForm):
         for field in self.fields.values():
             field.widget.attrs['autocomplete'] = 'off'
 
+    def clean(self):
+        cleaned_data = super().clean()
+        size = cleaned_data.get('size')
+
+        if size < 0:
+            raise forms.ValidationError("Give real size")
+
 
 class ReservationForm(forms.ModelForm):
     class Meta:
@@ -28,6 +35,13 @@ class ReservationForm(forms.ModelForm):
         cleaned_data = super().clean()
         start_hour = cleaned_data.get('start_hour')
         end_hour = cleaned_data.get('end_hour')
+
+        if start_hour > 24 or start_hour < 0:
+            raise forms.ValidationError("Give real starting hour")
+        
+        if end_hour > 24 or end_hour < 0:
+            raise forms.ValidationError("Give real ending hour")
+
         id =cleaned_data.get('table')
         reservations = Reservation.objects.all().filter(date=self.cleaned_data.get('date'))
 

@@ -65,3 +65,23 @@ def deleteReservation(request, id):
     reservation = get_object_or_404(Reservation, id = id)
     reservation.delete()
     return redirect('/reservation/')
+
+
+def editTable(request, id):
+    table = get_object_or_404(Table, id=id)
+    if request.method == 'POST':
+        form = TableForm(request.POST, instance=table)
+        if form.is_valid():
+            form = form.save(commit=False)
+            form.save()
+            return redirect('/reservation/')  # Redirect to news list or detail page after saving
+    else:
+        form = TableForm(instance=table)  # Populate the form with the current data
+    context = {'form': form, 'id': id}
+    return render(request, 'editTable.html', context)
+
+
+def deleteTable(request, id):
+    table = get_object_or_404(Table, id = id)
+    table.delete()
+    return redirect('/reservation/')
