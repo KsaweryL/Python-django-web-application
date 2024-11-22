@@ -5,6 +5,11 @@ from reservation.models import Table
 class Meal_category(models.Model):
     name = models.CharField(max_length=100)
 
+class Ingredient_MeasuringMethod(models.Model):
+    name = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name  # Display the name field in dropdowns
 
 class Meal(models.Model):
     name = models.CharField(max_length=100)
@@ -13,10 +18,20 @@ class Meal(models.Model):
 class Ingredient_category(models.Model):
     name = models.CharField(max_length=100)
 
+    def __str__(self):
+        return self.name  # Display the name field in dropdowns
+
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
     stock = models.IntegerField()
-    measuringMethod = models.CharField(max_length=100, default="", null=True, blank=True)
+    measuringMethod = models.ForeignKey(
+        Ingredient_MeasuringMethod, 
+        on_delete=models.SET_DEFAULT,
+        # on_delete=models.SET_NULL, 
+        default = 1
+        # null=True, 
+        # blank=True
+    )
     category = models.ForeignKey(Ingredient_category, on_delete=models.SET_DEFAULT, default = 1)
     minAmount = models.IntegerField(default=0)
 

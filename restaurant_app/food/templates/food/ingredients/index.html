@@ -16,7 +16,7 @@
 {% for n in ingredients %}
     <li><a href="/food/ingredients/{{ n.id }}/">{{ n.name }} - {{ n.category.name }}</a></li>
     Currently in stock: {{ n.stock }}
-    {% if n.measuringMethod != None %}
+    {% if n.measuringMethod != None and n.measuringMethod.name != "units" %}
     {{ n.measuringMethod }}
     {% endif %}
 {% endfor %}
