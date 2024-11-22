@@ -4,26 +4,39 @@ document.addEventListener('DOMContentLoaded', () => {
     const closePopup = document.getElementById('closePopup');
     
     function showPopup() {
-        popup.style.display = 'flex';
+        if (popup) {
+            popup.style.display = 'flex';
+        }
     }
 
-    showPopup();
+    function hidePopup() {
+        if (popup) {
+            popup.style.display = 'none'; 
+        }
+    }
+
+    if (window.location.pathname === '/') {
+        showPopup();
+    }
 
     if (contactButton) {
-        contactButton.addEventListener('click', () => {
-            popup.style.display = 'flex';
+        contactButton.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            showPopup();
         });
     }
 
     if (closePopup) {
-        closePopup.addEventListener('click', () => {
-            popup.style.display = 'none';
+        closePopup.addEventListener('click', (event) => {
+            event.stopPropagation();
+            hidePopup();
         });
     }
 
     window.addEventListener('click', (event) => {
-        if (event.target === popup) {
-            popup.style.display = 'none'; 
+        if (popup && event.target === popup) {
+            hidePopup();
         }
     });
 });
