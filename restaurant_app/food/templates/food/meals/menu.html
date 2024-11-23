@@ -1,0 +1,14 @@
+<a href="/food/ingredients/">ingredients</a>
+<a href="/food/menu/add-meal/">add meal</a>
+<a href="/food/menu/add-meal-category/">add category</a>
+{% for meal in meals %}
+    <p>{{ meal.name }}</p>
+    <p>{{ meal.description }}</p>
+    <p>{{ meal.price }}</p>
+    {% for mealIngredient in mealIngredients %}
+        {% if meal.id == mealIngredient.meal_id %}
+            {{ mealIngredient.ingredient }}
+        {% endif %}
+    {% endfor %}
+    <a href="/food/menu/edit-meal/{{meal.id}}">edit</a>
+{% endfor %}
