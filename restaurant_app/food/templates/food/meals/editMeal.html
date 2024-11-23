@@ -1,0 +1,10 @@
+<form action="/food/menu/edit-meal/{{id}}/" method="post">
+    {% csrf_token %}
+    {{ form }}
+    {% for mealIngredient in mealIngredients %}
+        <a href="/food/menu/edit-meal-ingredient/{{ mealIngredient.id }}">{{ mealIngredient.ingredient.name }}</a>
+    {% endfor %}
+    <a href="/food/menu/add-meal-ingredient/{{id}}/">add ingredient</a>
+    <a href="/food/menu/delete-meal/{{id}}/">delete meal</a>
+    <input type="submit" value="Submit">
+</form>

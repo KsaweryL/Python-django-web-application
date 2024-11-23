@@ -1,13 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
-from .models import Ingredient
-from .forms import IngredientForm
+from .models import Ingredient, Meal, Meal_ingredient
+from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm
 
 # Create your views here.
 
 def view_food_test(request):
     return HttpResponse("Test")
+
 
 def render_ingredients_table(request):
 
@@ -26,6 +27,7 @@ def render_ingredients_table(request):
     context = {'ingredients': ingredients}
     return render(request, 'food/ingredients/index.html', context)
 
+
 # @login_required
 def view_ingredients(request):
 
@@ -37,6 +39,7 @@ def view_ingredients(request):
             return render_ingredients_table(request)
     else:
         return render_ingredients_table(request)
+
 
 def add_ingredient(request):
     if request.method == 'POST':
@@ -54,7 +57,8 @@ def add_ingredient(request):
         ingredients = IngredientForm()
         context = {'form': ingredients}
         return render(request, 'food/ingredients/add.html', context)
-    
+
+
 def get_ingredient(request, id):
     ingredient = get_object_or_404(Ingredient, id=id)
 
@@ -72,6 +76,7 @@ def get_ingredient(request, id):
         
     return render(request, 'food/ingredients/view_ingredient.html', context)
 
+
 def edit_ingredient(request, id):
     ingredient = get_object_or_404(Ingredient, id=id)
 
@@ -85,3 +90,84 @@ def edit_ingredient(request, id):
         form = IngredientForm(instance=ingredient)
     
     return render(request, 'food/ingredients/edit_ingredient.html', {'form': form})
+
+
+def menu(request):
+    meals = Meal.objects.all()
+    mealIngredients = Meal_ingredient.objects.all()
+    context = {'meals': meals, 'mealIngredients': mealIngredients}
+    return render(request, 'food/meals/menu.html', context)
+
+
+def addMeal(request):
+    if request.method == 'POST':
+        form = MealForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealForm()
+    return render(request, 'food/meals/addMeal.html', {'form': form})
+
+
+def deleteMeal(reques, id):
+    meal = get_object_or_404(Meal, id = id)
+    meal.delete()
+    return redirect('menu')
+
+
+def editMeal(request, id):
+    meal = get_object_or_404(Meal, id=id)
+    if request.method == 'POST':
+        form = MealForm(request.POST, instance=meal)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealForm(instance=meal)
+    mealIngredients = Meal_ingredient.objects.filter(meal=meal)
+    context = {'form': form, 'mealIngredients': mealIngredients, 'id': id}
+    return render(request, 'food/meals/editMeal.html', context)
+
+
+
+def addMealIngredient(request, id):
+    if request.method == 'POST':
+        form = MealIngredientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        meal = get_object_or_404(Meal, id=id)
+        form = MealIngredientForm(initial={'meal': meal})
+    return render(request, 'food/meals/addMealIngredient.html', {'form': form, 'id': id})
+
+
+def editMealIngredient(request, id):
+    mealIngredient = get_object_or_404(Meal_ingredient, id=id)
+    if request.method == 'POST':
+        form = MealIngredientForm(request.POST, instance=mealIngredient)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealIngredientForm(instance=mealIngredient)
+    context = {'form': form, 'id': id}
+    return render(request, 'food/meals/editMealIngredient.html', context)
+
+
+def deleteMealIngredient(request, id):
+    mealIngredient = get_object_or_404(Meal_ingredient, id = id)
+    mealIngredient.delete()
+    return redirect('menu')
+
+
+def addMealCategory(request):
+    if request.method == 'POST':
+        form = MealCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealCategoryForm()
+    return render(request, 'food/meals/addMealCategory.html', {'form': form})

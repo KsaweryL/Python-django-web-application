@@ -1,0 +1,6 @@
+<form action="/food/menu/add-meal-ingredient/{{id}}/" method="post">
+    {% csrf_token %}
+    {{ form }}
+    <a href="/food/menu/delete-meal-ingredient/{{id}}/">delete ingredient from meal</a>
+    <input type="submit" value="Submit">
+</form>
