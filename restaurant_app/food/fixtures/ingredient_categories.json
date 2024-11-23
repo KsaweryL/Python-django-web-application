@@ -1,0 +1,5 @@
+[
+    {"model": "food.Ingredient_category", "pk": 1, "fields": {"name": "vegetables"}},
+    {"model": "food.Ingredient_category", "pk": 2, "fields": {"name": "fruits"}},
+    {"model": "food.Ingredient_category", "pk": 5, "fields": {"name": "other ingredient category"}}
+]

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ news.topic }}</title>  <!-- Use the topic as the page title -->
+</head>
+<body>
+
+
+{% if ingredient %}
+<ul>
+
+<li><a> {{ ingredient.name }} 
+    {{ ingredient.stock }}
+    
+</a>
+</ul>
+{% else %}
+<p>No ingredients are available. </p>
+{% endif %}
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit" name="action" value="edit">Edit this ingredient</button>
+    <button type="submit" name="action" value="delete">Delete this ingredient</button>
+</form>
+
+</body>
+</html>
