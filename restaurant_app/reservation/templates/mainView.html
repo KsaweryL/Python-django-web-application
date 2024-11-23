@@ -1,0 +1,83 @@
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<link rel="stylesheet" href="{% static 'mainView.css'%}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<h1>Reservation Management System</h1>
+
+<div class="container">
+    <div class = "marleft button-holder" onclick="window.location.href = '/reservation/addTable/';">
+        <button class = "link add-table-btn">add table</button>
+    </div>
+    {% for table in tables %}
+        <div class="row marrig">
+            <div class="col-md-3 table-container">
+                {% if table.size == 2 %}
+                    <div class="table-for-2" onclick="window.location.href = '/reservation/editTable/'+'{{table.id}}';">
+                        <p>{{table.name}} </p>
+                        <p>size: {{table.size}}</p>
+                    </div>
+                {% else %}
+                    <div class="table-for-4" onclick="window.location.href = '/reservation/editTable/'+'{{table.id}}';">
+                        <p>{{table.name}} </p>
+                        <p>size: {{table.size}}</p>
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-9 reservation">
+                <div class="container link-cont">
+                    <div class="link add-reservation-btn button-holder" onclick="window.location.href = '/reservation/addReservation/'+'{{table.id}}';">
+                        <button class="link">add reservation</button>
+                    </div>
+                </div>
+                
+                <div class="row date-row">
+                    <div class="col-sm date-text-col">
+                        <p>Date:</p>
+                    </div>
+                    <div class="col-xs arrow-cont">
+                        {% if page > 1 %}
+                            <div onclick="window.location.href = '/reservation?page='+'{{pageprev}}';">
+                                <i class="fa-solid fa-angle-left"></i>
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% for date, weekday in dates %}
+                        <div class="col-sm date-block">
+                            <p>{{weekday}}</p>
+                            <p>{{date}}</p>
+                        </div>                    
+                    {% endfor %}
+                    <div class="col-xs arrow-cont">
+                        {% if page < 4 %}
+                            <div onclick="window.location.href = '/reservation?page='+'{{page}}';">
+                                <i class="fa-solid fa-angle-right"></i>
+                            </div>
+                        {% endif %}
+                        
+                    </div>
+                </div>
+                <div class="row reservation-row">
+                    <div class="col-sm date-text-col">
+                        <p>Reserved</p>
+                        <p>hours:</p>
+                    </div>
+                    {% for date, weekday in dates %}
+                        <div class="col-sm reservation-col">
+                            {% for reservation in reservations %}
+                                {% if reservation.date == date and reservation.table == table %}
+                                    <div class="btn-holder" onclick="window.location.href = '/reservation/editReservation/'+'{{reservation.id}}';">
+                                        <button class="link-2">{{reservation.start_hour}} - {{reservation.end_hour}}</button>
+                                    </div>                                  
+                                {% endif %}
+                            {% endfor %}
+                        </div>                    
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
