@@ -6,6 +6,7 @@
     <title>Menu</title>
     <link rel="stylesheet" href="{% static 'styles.css' %}">
     <script src="{% static 'script.js' %}" defer></script>
+    <script src="{% static 'menu.js' %}" defer></script>
 </head>
 <body>
 
@@ -47,6 +48,32 @@
      </header>
 
     <main>
+   <!--
+        <section class="second">
+            <div class="menu-container">
+                <nav class="menu-nav">
+                    <ul>
+                        {% for category in categories %}
+                            <li data-category-id="{{ category.id }}" {% if forloop.first %}class="active"{% endif %}>{{ category.name }}</li>
+                        {% endfor %}
+                    </ul>
+                </nav>
+                <div class="menu-items">
+                    {% for meal in categories.first.meals.all %}
+                        <div class="menu-item">
+                            <div class="menu-item-title">
+                                <h3>{{ meal.name }}</h3>
+                                <span>{{ meal.price }} zł</span>
+                            </div>
+                            <div class="menu-item-description">
+                                <p>{{ meal.description }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>	
+        </section>
+    -->
     <section class="second">
         <div class="menu-container">
             <nav class="menu-nav">

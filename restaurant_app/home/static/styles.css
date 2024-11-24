@@ -4,11 +4,16 @@ body, html {
     box-sizing: border-box;
     font-family: Arial, sans-serif;
     scroll-behavior: smooth;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
 }
 
 /*.first, .second, .third {
     height: 100vh;
-} */
+}*/
 
 /* first screen */
 .first {
@@ -125,7 +130,7 @@ body, html {
 
 /* third screen */
 .third {
-    height: 50vh;
+    height: 100vh;
     text-align: center;
     padding: 2rem 1rem;
     background-color: #4056A1;
@@ -139,7 +144,7 @@ body, html {
     margin: 20px auto;
 }
 .third img {
-    max-width: 100%;
+    max-width: 80%;
     border-radius: 1rem;
 }
 
@@ -147,7 +152,8 @@ body, html {
 footer {
     background-color: #D79922;
     text-align: center;
-    padding: 20px;
+    padding: 40px;
+    font-size: 14px;
 }
 
 /* POPOUT */
@@ -293,8 +299,54 @@ footer {
     font-size: 16px;
     line-height: 1.5;
 }
+
 /*Login page*/
-.login-text {
-    margin-left: 10px;
-    font-size: 1.5rem;
+
+.login-button {
+    background-color: #C5CBE3;
+    border: 1px solid #ccc; 
+    border-radius: 20px;
+    padding: 10px 20px; 
+    font-size: 16px; 
+    font-weight: bold;
+    color: black;
+    cursor: pointer; 
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none; 
 }
+
+.login-button:hover {
+    background-color: #bbb;
+    border-color: #C5CBE3;
+    color: black;
+}
+
+#username,
+#password {
+    padding: 8px;
+    border: 1px solid #C5CBE3;
+    border-radius: 5px;
+    width: 50%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+/* Login messages */
+.messages {
+    list-style: none; 
+    padding: 0;
+    margin: 10px auto;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px; 
+    margin: 5px 0; 
+    text-align: center; 
+}
+.messages .success {
+    color: green; 
+}
+
+.messages .error {
+    color: red; 
+}
+
