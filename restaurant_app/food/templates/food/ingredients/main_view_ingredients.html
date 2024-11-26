@@ -39,13 +39,17 @@
             {% for n in ingredients %}
             <tr>
                 <!-- no {{ n.category.name }} -->
-                <td><a href="/food/ingredients/{{ n.id }}/">{{ n.name }}</a></td>
+                <td><a href="/food/ingredients/edit-ingredient/{{ n.id }}/">{{ n.name }}</a></td>
                 <td>{{ n.stock }}
                     {% if n.measuringMethod != None and n.measuringMethod.name != "units" %}
                     {{ n.measuringMethod }}
                     {% endif %}
                 </td>
-                <td class="last-col">{{ n.minAmount }}</td>
+                <td class="last-col">{{ n.minAmount }}
+                    {% if n.measuringMethod != None and n.measuringMethod.name != "units" %}
+                    {{ n.measuringMethod }}
+                    {% endif %}
+                </td>
             </tr>
             {% endfor %}
             </ul>

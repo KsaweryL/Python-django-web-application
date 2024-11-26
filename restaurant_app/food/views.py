@@ -43,15 +43,21 @@ def view_ingredients(request):
 
 def add_ingredient(request):
     if request.method == 'POST':
-        ingredients = IngredientForm(request.POST)
+        action = request.POST.get('action')
 
-        if ingredients.is_valid():
-            ingredients = ingredients.save(commit=False)
-            ingredients.save()
+        if action == 'goBack':
             return redirect('view_ingredients')
         else:
-            context = {'form': ingredients}
-            return render(request, 'food/ingredients/add.html', context)
+
+            ingredients = IngredientForm(request.POST)
+
+            if ingredients.is_valid():
+                ingredients = ingredients.save(commit=False)
+                ingredients.save()
+                return redirect('view_ingredients')
+            else:
+                context = {'form': ingredients}
+                return render(request, 'food/ingredients/add.html', context)
 
     else:
         ingredients = IngredientForm()
@@ -81,11 +87,20 @@ def edit_ingredient(request, id):
     ingredient = get_object_or_404(Ingredient, id=id)
 
     if request.method == 'POST':
-        form = IngredientForm(request.POST, instance=ingredient)
-        if form.is_valid():
-            form.save()  # Save the edited news
-            return redirect('view_ingredients')  # Redirect to the news detail page
-        
+        action = request.POST.get('action')
+
+        if action == 'save':
+            form = IngredientForm(request.POST, instance=ingredient)
+            if form.is_valid():
+                form.save()  # Save the edited news
+                return redirect('view_ingredients')  # Redirect to the news detail page
+        elif action == 'delete':
+            # Perform the delete action
+            ingredient.delete()
+            return redirect('view_ingredients')
+        elif action == 'goBack':
+            return redirect('view_ingredients')
+
     else:
         form = IngredientForm(instance=ingredient)
     
