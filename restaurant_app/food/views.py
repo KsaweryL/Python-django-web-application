@@ -25,7 +25,7 @@ def render_ingredients_table(request):
         ingredients = ingredients.filter(name__icontains=name_filter)
     
     context = {'ingredients': ingredients}
-    return render(request, 'food/ingredients/index.html', context)
+    return render(request, 'food/ingredients/main_view_ingredients.html', context)
 
 
 # @login_required
