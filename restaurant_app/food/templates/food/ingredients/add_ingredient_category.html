@@ -1,0 +1,27 @@
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<link rel="stylesheet" href="{% static 'forms.css'%}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<h1>Add ingredient category</h1>
+
+<div class="container">
+    <form action="/food/ingredients/add-ingredient-category/" method="post">
+        {% csrf_token %}
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Choose a name:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.name }}
+            </div>           
+        </div>
+
+         <div class="row submit-block">
+            <input class="form-button submit-button" type="submit" value="Submit">
+        </div>
+    </form>
+</div>

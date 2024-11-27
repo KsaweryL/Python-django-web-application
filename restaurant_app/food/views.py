@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
-from .models import Ingredient, Meal, Meal_ingredient
-from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm
+from .models import Ingredient, Meal, Meal_ingredient, Meal_category
+from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm
 
 # Create your views here.
 
@@ -106,11 +106,32 @@ def edit_ingredient(request, id):
     
     return render(request, 'food/ingredients/edit_ingredient.html', {'form': form})
 
+def add_ingredient_category(request):
+    if request.method == 'POST':
+        form = IngredientCategoryForm(request.POST)
+        print("lmao")
+        if form.is_valid():
+            form.save()
+            print("yo")
+            return redirect('view_ingredients')
+    else:
+        form = IngredientCategoryForm()
+    return render(request, 'food/ingredients/add_ingredient_category.html', {'form': form})
+
 
 def menu(request):
     meals = Meal.objects.all()
     mealIngredients = Meal_ingredient.objects.all()
-    context = {'meals': meals, 'mealIngredients': mealIngredients}
+    categories = Meal_category.objects.all()
+
+    category_filter = request.GET.get('category')
+
+    if category_filter:
+        if category_filter is not "None":
+            meals = meals.filter(category__id=category_filter)
+
+    print(category_filter)
+    context = {'meals': meals, 'mealIngredients': mealIngredients, 'mealCategories': categories}
     return render(request, 'food/meals/menu.html', context)
 
 
@@ -118,14 +139,17 @@ def addMeal(request):
     if request.method == 'POST':
         form = MealForm(request.POST)
         if form.is_valid():
-            form.save()
-            return redirect('menu')
+            meal = form.save()
+            meal_id = meal.id
+            mealIngredients = Meal_ingredient.objects.filter(meal=meal)
+            context = {'form': form, 'mealIngredients': mealIngredients, 'id': meal_id}
+            return render(request, 'food/meals/editMeal.html', context)
     else:
         form = MealForm()
     return render(request, 'food/meals/addMeal.html', {'form': form})
 
 
-def deleteMeal(reques, id):
+def deleteMeal(request, id):
     meal = get_object_or_404(Meal, id = id)
     meal.delete()
     return redirect('menu')
