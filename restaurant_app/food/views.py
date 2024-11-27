@@ -109,10 +109,8 @@ def edit_ingredient(request, id):
 def add_ingredient_category(request):
     if request.method == 'POST':
         form = IngredientCategoryForm(request.POST)
-        print("lmao")
         if form.is_valid():
             form.save()
-            print("yo")
             return redirect('view_ingredients')
     else:
         form = IngredientCategoryForm()
