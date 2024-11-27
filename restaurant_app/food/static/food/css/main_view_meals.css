@@ -1,0 +1,193 @@
+:root {
+    --Ewa-dark-blue: #282F45;
+  }
+  
+
+body{
+    background-color: var(--Ewa-dark-blue);
+}
+
+h2 {
+    color:  #cf2e01;
+    text-align: center;
+    border-bottom: 3px solid #cf2e01;
+}
+
+.container{
+    background-color: #FFEFC6;
+    border-radius: 40px;
+    padding-top: 20px;
+    
+
+    .label{
+
+        &.filter{
+            padding: 10px;
+            color: #000000;
+        }
+    }
+
+    .filter-label{
+        display: flex;
+        justify-content: center;
+        padding: 10px 0;
+        align-items: center
+    }
+
+    .input-col {
+        /* display: flex; */
+        justify-content: left;
+        align-items: center;
+
+        input {
+            background-color: #D9D9D9 !important;
+            border: none;
+            border-bottom: 2px solid #D79922;
+            color: #FFEFC6;
+            width: 60%;
+            font-size: 20px;
+            padding: 0 15px;
+        }
+
+        select {
+            color: var(--Ewa-dark-blue);
+            width: 85%;
+            border: none;
+            border-bottom: 2px solid #D79922;
+            background: #FFEFC6 !important;
+            text-align: center;
+            padding: 0 15px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    }
+
+    .ingredients-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+    }
+
+    .ingredients-table th {
+        padding: 10px;
+        border-radius: 10px;
+        color: #000000;
+        text-align: center;
+        border-top: 3px solid #cf2e01;
+        border-bottom: 3px solid #cf2e01;
+    }
+
+    .ingredients-table tbody tr{
+        &:hover {
+            background-color: #c21f6085;
+            border-radius: 50px;
+        }
+    }
+
+    .ingredients-table td {
+        padding: 10px;
+        color: #000000;
+        text-align: right;
+        border-right: 1px solid #cf2e01;
+
+    }
+
+    .ingredients-table td.last-col{
+        border-right: 0px solid #cf2e01;
+    }
+
+    .link {
+        
+        background-color: #C5CBE3; 
+        color:  var(--Ewa-dark-blue);
+        width: fit-content;
+        border: none !important;
+        padding: 4px 10px;
+        border-radius: 8px;
+
+        &:hover {
+            background-color: #989eb7;
+        }
+
+        &.add-new-ingredient-btn{
+            padding: 4px 10px;
+            background-color: #D79922;
+            margin-bottom: 15px;
+            margin-left: 15px;
+
+            &:hover {
+                background-color: #ba831e;
+
+            }
+        }    
+        
+        /* &.filter-btn{
+
+        } */
+    }
+
+    .centre{
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .set_of_buttons{
+        margin-left: 100px;
+    }
+
+    /* update hyperlinks */
+    a {
+        color: black;               /* Change text color to black */
+        text-decoration: none;      /* Remove underline */
+    }
+
+    .ingredients-sequence{
+        font-size: 20px;
+    }
+
+    /* menu related */
+    .menu-table{
+        text-align: center;
+        width: 80%;
+        justify-content: center;
+        /* margin-left: 100px; */
+
+        .right-col{
+            text-align: left;
+        }
+
+    }
+    .menu-table th{
+        padding: 10px;
+        border-radius: 10px;
+        color: #000000;
+        border-bottom: 1px solid #cf2e01;
+        text-align: right;
+
+        .Meal_name{
+            text-align: left;
+        }
+
+    }
+
+    .menu-table td {
+        padding: 5px 20px 0px;
+        color: #000000;
+        border-right: 1px solid #cf2e01;
+
+    }
+
+    .menu-table td.right-col{
+        border-right: 0px solid #cf2e01;
+    }
+    
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 14px;
+    color: #f4e0bc;
+}
