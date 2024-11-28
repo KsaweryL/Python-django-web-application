@@ -1,0 +1,8 @@
+[
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 1, "fields": {"name": "grams"}},
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 2, "fields": {"name": "kg"}},
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 3, "fields": {"name": "liters"}},
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 4, "fields": {"name": "cups"}},
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 5, "fields": {"name": "units"}},
+    {"model": "food.Ingredient_MeasuringMethod", "pk": 5, "fields": {"name": "other measuring unit"}}
+]

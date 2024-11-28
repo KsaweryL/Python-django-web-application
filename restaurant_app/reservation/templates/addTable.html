@@ -1,0 +1,48 @@
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<link rel="stylesheet" href="{% static 'forms.css'%}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<h1>Add table</h1>
+<div class="container">
+    <div class="row go-back-row">
+        <button class="form-button go-back-button" onclick="window.location.href = '/reservation/';">Go back</button>
+    </div>
+   
+    <form action="/reservation/addTable/" method="POST">
+        {% csrf_token %}
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Enter table name:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.name }}
+            </div>           
+        </div>
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Enter table size:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.size }}
+            </div>
+        </div>
+        
+        <div class="row submit-block">
+            <button class="form-button submit-button" type=" submit ">Add table</button>
+        </div>
+        
+        {% if form.errors %}
+            <ul>
+            {% for field, errors in form.errors.items %}
+                <li><strong>{{ field }}:</strong> {{ errors|join:", " }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        
+    </form>
+</div>
+
