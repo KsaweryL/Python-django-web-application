@@ -235,6 +235,7 @@ footer {
     margin: 0 auto;
     padding: 20px 0;
     color: #fff;
+    display: grid;
 }
 
 .menu-nav ul {
@@ -244,6 +245,8 @@ footer {
     padding: 0;
     border-bottom: 1px solid #fff;
     margin-bottom: 20px;
+    position: sticky;
+    top: 0;
 }
 
 .menu-nav ul li {
@@ -252,6 +255,7 @@ footer {
     cursor: pointer;
     font-size: 18px;
     position: relative;
+    white-space: nowrap;
 }
 
 .menu-nav ul li.active {
@@ -269,19 +273,23 @@ footer {
     background-color: #d4af37;
 }
 
-/* Menu Item Styles */
-.menu-items {
-    margin-top: 20px;
+.menu-category {
+    position: sticky; 
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
-
+/* Menu Item Styles */
 .menu-item {
     display: flex;
     justify-content: space-between;
-    padding: 20px 0;
+    padding: 15px 0;
+    align-items: flex-start;
 }
 
 .menu-item-title {
     font-size: 18px;
+    margin-bottom: 5px;
 }
 
 .menu-item-title h3 {
@@ -295,9 +303,11 @@ footer {
 
 .menu-item-description {
     flex: 2;
-    margin-left: 20px;
+    margin-left: 40px;
     font-size: 16px;
     line-height: 1.5;
+    margin-top: -15px;
+    padding-top: 0;
 }
 
 /*Login page*/

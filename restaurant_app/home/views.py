@@ -2,14 +2,14 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login as auth_login
 from django.contrib import messages
 from reservation.views import mainView
-#from .models import FoodMealCategory, FoodMeal
+from food.models import Meal, Meal_category
 
 def index(request):
     return render(request, 'index.html')
 
 def menu(request):
-#    categories = FoodMealCategory.objects.prefetch_related('meals')
-    return render(request, 'menu.html')#, {'categories': categories})
+    categories = Meal_category.objects.prefetch_related('meal_set')
+    return render(request, 'menu.html', {'categories': categories})
 """
 def menu_category(request, category_id):
     if request.method == "GET":

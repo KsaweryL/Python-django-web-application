@@ -1,38 +1,19 @@
-/*document.addEventListener('DOMContentLoaded', () => {
-    const categoryLinks = document.querySelectorAll('.menu-nav li');
-    const menuItemsContainer = document.querySelector('.menu-items');
+document.addEventListener('DOMContentLoaded', () => {
+    const categoryLinks = document.querySelectorAll('.menu-nav ul li');
+    const menuCategories = document.querySelectorAll('.menu-category');
 
-    categoryLinks.forEach(link => {
+    categoryLinks.forEach((link, index) => {
         link.addEventListener('click', () => {
-            // Remove 'active' class from all and add to the clicked one
-            categoryLinks.forEach(item => item.classList.remove('active'));
+            categoryLinks.forEach(link => link.classList.remove('active'));
             link.classList.add('active');
-
-            // Fetch category ID from data attribute
-            const categoryId = link.dataset.categoryId;
-
-            // Fetch dishes dynamically via AJAX
-            fetch(`/menu/category/${categoryId}/`)
-                .then(response => response.json())
-                .then(data => {
-                    // Clear the container
-                    menuItemsContainer.innerHTML = '';
-
-                    // Populate with new data
-                    data.forEach(meal => {
-                        menuItemsContainer.innerHTML += `
-                            <div class="menu-item">
-                                <div class="menu-item-title">
-                                    <h3>${meal.name}</h3>
-                                    <span>${meal.price} zł</span>
-                                </div>
-                                <div class="menu-item-description">
-                                    <p>${meal.description}</p>
-                                </div>
-                            </div>
-                        `;
-                    });
-                });
+            
+            menuCategories.forEach((category, catIndex) => {
+                category.style.display = catIndex === index ? 'block' : 'none';
+            });
         });
     });
-});*/
+
+    menuCategories.forEach((category, index) => {
+        category.style.display = index === 0 ? 'block' : 'none';
+    });
+});

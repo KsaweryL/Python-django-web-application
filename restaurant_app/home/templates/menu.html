@@ -48,58 +48,34 @@
      </header>
 
     <main>
-   <!--
-        <section class="second">
-            <div class="menu-container">
-                <nav class="menu-nav">
-                    <ul>
-                        {% for category in categories %}
-                            <li data-category-id="{{ category.id }}" {% if forloop.first %}class="active"{% endif %}>{{ category.name }}</li>
-                        {% endfor %}
-                    </ul>
-                </nav>
-                <div class="menu-items">
-                    {% for meal in categories.first.meals.all %}
-                        <div class="menu-item">
-                            <div class="menu-item-title">
-                                <h3>{{ meal.name }}</h3>
-                                <span>{{ meal.price }} zł</span>
-                            </div>
-                            <div class="menu-item-description">
-                                <p>{{ meal.description }}</p>
-                            </div>
-                        </div>
-                    {% endfor %}
-                </div>
-            </div>	
-        </section>
-    -->
+
     <section class="second">
-        <div class="menu-container">
-            <nav class="menu-nav">
-                <ul>
-                    <li class="active">Soups</li>
-                    <li>Main course</li>
-                    <li>Desserts</li>
-                    <li>Drinks</li>
-                </ul>
-            </nav>
-            <div class="menu-items">
+    <div class="menu-container">
+        <nav class="menu-nav">
+            <ul>
+                {% for category in categories %}
+                <li{% if forloop.first %} class="active"{% endif %}>{{ category.name }}</li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <div class="menu-items">
+            {% for category in categories %}
+            <div class="menu-category" data-category="{{ category.name }}">
+                {% for meal in category.meal_set.all %}
                 <div class="menu-item">
                     <div class="menu-item-title">
-                        <h3>Tomato soup</h3>
-                        <span>29 zł</span>
+                        <h3>{{ meal.name }}</h3>
+                        <span>{{ meal.price }} zł</span>
                     </div>
                     <div class="menu-item-description">
-                        <p>
-                            A classic polish soup based on fresh tomatoes, basil and butter. 
-                            Served with toasted bread and sour cream.
-                        </p>
+                        <p>{{ meal.description }}</p>
                     </div>
                 </div>
-
+                {% endfor %}
             </div>
-        </div>	
+            {% endfor %}
+        </div>
+    </div>
     </section>
     </main>
 
