@@ -2,8 +2,11 @@ from django.shortcuts import render, redirect, HttpResponse, get_object_or_404
 from .models import Reservation, Table
 from .forms import TableForm, ReservationForm
 from datetime import datetime, timedelta
-
+from django.contrib.auth.decorators import login_required
 # Create your views here.
+
+@login_required(login_url="/login")
+
 def mainView(request):
     page = int(request.GET.get('page', 0)) 
     currentDate = datetime.now().date()
@@ -25,6 +28,8 @@ def mainView(request):
 
 
 def addTable(request):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         form = TableForm(request.POST)  # Include request.FILES to handle file uploads
         if form.is_valid():
@@ -68,6 +73,8 @@ def deleteReservation(request, id):
 
 
 def editTable(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     table = get_object_or_404(Table, id=id)
     if request.method == 'POST':
         form = TableForm(request.POST, instance=table)
@@ -82,6 +89,8 @@ def editTable(request, id):
 
 
 def deleteTable(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     table = get_object_or_404(Table, id = id)
     table.delete()
     return redirect('/reservation/')

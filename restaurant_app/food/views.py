@@ -5,13 +5,14 @@ from .models import Ingredient, Meal, Meal_ingredient, Meal_category
 from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm
 
 # Create your views here.
+@login_required(login_url="/login")
 
 def view_food_test(request):
     return HttpResponse("Test")
 
-
 def render_ingredients_table(request):
-
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     ingredients = Ingredient.objects.all()
 
     # Filtering by category if a query parameter is provided
@@ -28,9 +29,9 @@ def render_ingredients_table(request):
     return render(request, 'food/ingredients/main_view_ingredients.html', context)
 
 
-# @login_required
 def view_ingredients(request):
-
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'add-new-ingredient':
@@ -42,6 +43,8 @@ def view_ingredients(request):
 
 
 def add_ingredient(request):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         action = request.POST.get('action')
 
@@ -66,6 +69,8 @@ def add_ingredient(request):
 
 
 def get_ingredient(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     ingredient = get_object_or_404(Ingredient, id=id)
 
     context = {'ingredient': ingredient}
@@ -84,6 +89,8 @@ def get_ingredient(request, id):
 
 
 def edit_ingredient(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     ingredient = get_object_or_404(Ingredient, id=id)
 
     if request.method == 'POST':
@@ -107,6 +114,8 @@ def edit_ingredient(request, id):
     return render(request, 'food/ingredients/edit_ingredient.html', {'form': form})
 
 def add_ingredient_category(request):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         form = IngredientCategoryForm(request.POST)
         if form.is_valid():
@@ -134,6 +143,8 @@ def menu(request):
 
 
 def addMeal(request):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         form = MealForm(request.POST)
         if form.is_valid():
@@ -148,12 +159,16 @@ def addMeal(request):
 
 
 def deleteMeal(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     meal = get_object_or_404(Meal, id = id)
     meal.delete()
     return redirect('menu')
 
 
 def editMeal(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     meal = get_object_or_404(Meal, id=id)
     if request.method == 'POST':
         form = MealForm(request.POST, instance=meal)
@@ -169,6 +184,8 @@ def editMeal(request, id):
 
 
 def addMealIngredient(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         form = MealIngredientForm(request.POST)
         if form.is_valid():
@@ -181,6 +198,8 @@ def addMealIngredient(request, id):
 
 
 def editMealIngredient(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     mealIngredient = get_object_or_404(Meal_ingredient, id=id)
     if request.method == 'POST':
         form = MealIngredientForm(request.POST, instance=mealIngredient)
@@ -194,12 +213,16 @@ def editMealIngredient(request, id):
 
 
 def deleteMealIngredient(request, id):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     mealIngredient = get_object_or_404(Meal_ingredient, id = id)
     mealIngredient.delete()
     return redirect('menu')
 
 
 def addMealCategory(request):
+    if request.user.username != 'Admin':
+        return redirect('/reservation')
     if request.method == 'POST':
         form = MealCategoryForm(request.POST)
         if form.is_valid():

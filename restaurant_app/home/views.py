@@ -1,6 +1,7 @@
-from django.shortcuts import render
-from django.contrib.auth import authenticate
+from django.shortcuts import render, redirect
+from django.contrib.auth import authenticate, login as auth_login
 from django.contrib import messages
+from reservation.views import mainView
 #from .models import FoodMealCategory, FoodMeal
 
 def index(request):
@@ -21,9 +22,17 @@ def login(request):
         password = request.POST.get('password')
         user = authenticate(request, username=username, password=password)
         if user is not None:
-            #login(request, user)
-            messages.success(request, 'Logged in successfully!')
-            #return redirect('index')  # Redirect to the home app's index
+            auth_login(request, user)
+            #messages.success(request, 'Logged in successfully!')
+            return redirect(mainView)
         else:
             messages.error(request,'Invalid username or password')
     return render(request, 'login.html')
+
+
+    """
+condition to see only by manager (this into beginning of the desired function)
+if request.user.username != 'Admin':
+        messages.error(request, "You do not have permission to view this page.")
+        return redirect('/')
+"""
