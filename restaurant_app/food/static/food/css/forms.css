@@ -1,11 +1,73 @@
 :root {
     --Ewa-dark-blue: #282F45;
 }
+ /*Template*/
+
+.first {
+    margin: 0;
+    padding: 2rem;
+    font-family: Arial, sans-serif;
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    position: relative;
+    flex-direction: column;
+    box-sizing: border-box;
+    
+    .logo {
+        text-align: left;
+        font-size: 2rem;
+        opacity: 0.5;
+        color: white;
+        font-weight: bold;
+        margin: 0;
+    }
+    .nav-bar ul {
+        display: flex;
+        position: absolute;
+        top: 30px;
+        right: 20px;
+        list-style: none;
+        gap: 1rem;
+        padding: 0.5rem 1rem;
+    }
+    .nav-bar ul li a {
+        text-decoration: none;
+        color: black;
+        font-weight: bold;
+        background-color: #C5CBE3;
+        background-clip: padding-box;
+        border-radius: 20px;
+        border: none;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        opacity: 0.7;
+    }
+    .line {
+        text-align: center;
+        width: 90%;
+        height: 3px;
+        background-color: #D79922;
+        margin: 20px auto;
+    }
+    
+}
+footer {
+    color:black;
+    background-color: #D79922;
+    text-align: center;
+    padding: 20px;
+    font-size: 16px;
+    margin-top: 20px;
+    bottom: 0;
+    position: fixed;
+    width: 100%;
+} 
 
 body{
     background-color: var(--Ewa-dark-blue);
+    flex: 1;
 }
-
 h1 {
     color:  #FFEFC6;
     text-align: center;

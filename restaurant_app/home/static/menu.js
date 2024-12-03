@@ -17,3 +17,4 @@ document.addEventListener('DOMContentLoaded', () => {
         category.style.display = index === 0 ? 'block' : 'none';
     });
 });
+

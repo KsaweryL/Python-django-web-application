@@ -125,7 +125,7 @@ def add_ingredient_category(request):
         form = IngredientCategoryForm()
     return render(request, 'food/ingredients/add_ingredient_category.html', {'form': form})
 
-
+@login_required(login_url="/login")
 def menu(request):
     meals = Meal.objects.all()
     mealIngredients = Meal_ingredient.objects.all()

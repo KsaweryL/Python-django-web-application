@@ -5,7 +5,17 @@
 <link rel="stylesheet" href="{% static 'food/css/main_view_ingredients.css'%}">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
-
+<header class="first">
+    <h1 class="logo">Polish'ed</h1>
+    <div class="line"></div>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'home:logout' %}">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+<body>
 <div class="container">
     <h2>Ingredients</h2>
     <!-- Filter Forms -->
@@ -68,7 +78,7 @@
         <button class="link add-new-ingredient-btn" type="submit" name="action" value="add-new-ingredient">Add new ingredient</button>
     </form>
 </div>
-
 <footer>
     <p>Designed by: the best team ever!</p>
 </footer>
+</body>

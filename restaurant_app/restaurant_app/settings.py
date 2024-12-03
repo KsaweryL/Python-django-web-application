@@ -125,8 +125,7 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_COOKIE_AGE = 100000
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'
-
-SESSION_COOKIE_DOMAIN = None
-
-SESSION_COOKIE_AGE = 120 # 2 min
+SESSION_COOKIE_SECURE = False 

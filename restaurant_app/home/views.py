@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from django.contrib.auth import authenticate, login as auth_login
+from django.contrib.auth import authenticate, logout, login as auth_login
 from django.contrib import messages
 from reservation.views import mainView
 from food.models import Meal, Meal_category
@@ -16,7 +16,7 @@ def menu_category(request, category_id):
         meals = FoodMeal.objects.filter(category_id=category_id).values('name', 'description', 'price')
         return JsonResponse(list(meals), safe=False)
 """
-def login(request):
+def loginfun(request):
     if request.method == 'POST':
         username = request.POST.get('username')
         password = request.POST.get('password')
@@ -29,6 +29,9 @@ def login(request):
             messages.error(request,'Invalid username or password')
     return render(request, 'login.html')
 
+def logoutfun(request):
+    logout(request)
+    return render(request, 'index.html')
 
     """
 condition to see only by manager (this into beginning of the desired function)
