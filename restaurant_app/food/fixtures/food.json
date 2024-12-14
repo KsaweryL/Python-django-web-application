@@ -1,0 +1,400 @@
+[
+    {
+        "model": "food.meal_category",
+        "pk": 1,
+        "fields": {
+            "name": "Soups"
+        }
+    },
+    {
+        "model": "food.meal_category",
+        "pk": 2,
+        "fields": {
+            "name": "Main Courses"
+        }
+    },
+    {
+        "model": "food.meal_category",
+        "pk": 3,
+        "fields": {
+            "name": "Drinks"
+        }
+    },
+    {
+        "model": "food.meal_category",
+        "pk": 4,
+        "fields": {
+            "name": "Desserts"
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 1,
+        "fields": {
+            "name": "Flour",
+            "stock": 100
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 2,
+        "fields": {
+            "name": "Eggs",
+            "stock": 50
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 3,
+        "fields": {
+            "name": "Potatoes",
+            "stock": 75
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 4,
+        "fields": {
+            "name": "Cheese",
+            "stock": 40
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 5,
+        "fields": {
+            "name": "Onions",
+            "stock": 30
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 6,
+        "fields": {
+            "name": "Butter",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 7,
+        "fields": {
+            "name": "Bacon",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 8,
+        "fields": {
+            "name": "Sauerkraut",
+            "stock": 60
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 9,
+        "fields": {
+            "name": "Fresh cabbage",
+            "stock": 40
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 10,
+        "fields": {
+            "name": "Pork",
+            "stock": 50
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 11,
+        "fields": {
+            "name": "Beef",
+            "stock": 30
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 12,
+        "fields": {
+            "name": "Kielbasa",
+            "stock": 25
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 13,
+        "fields": {
+            "name": "Mushrooms",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 14,
+        "fields": {
+            "name": "Onion",
+            "stock": 35
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 15,
+        "fields": {
+            "name": "Bay leaves",
+            "stock": 5
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 16,
+        "fields": {
+            "name": "Spices",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 17,
+        "fields": {
+            "name": "Fermented rye flour",
+            "stock": 30
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 18,
+        "fields": {
+            "name": "Hard-boiled eggs",
+            "stock": 40
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 19,
+        "fields": {
+            "name": "Garlic",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 20,
+        "fields": {
+            "name": "Marjoram",
+            "stock": 5
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 21,
+        "fields": {
+            "name": "Broth",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 22,
+        "fields": {
+            "name": "Salt & pepper",
+            "stock": 25
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 23,
+        "fields": {
+            "name": "Breadcrumbs",
+            "stock": 50
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 24,
+        "fields": {
+            "name": "Oil",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 25,
+        "fields": {
+            "name": "Vodka",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 26,
+        "fields": {
+            "name": "Herbal infusion",
+            "stock": 15
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 27,
+        "fields": {
+            "name": "Sugar",
+            "stock": 30
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 28,
+        "fields": {
+            "name": "Twaróg",
+            "stock": 40
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 29,
+        "fields": {
+            "name": "Graham crackers",
+            "stock": 25
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 30,
+        "fields": {
+            "name": "Vanilla extract",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 31,
+        "fields": {
+            "name": "Fruit topping",
+            "stock": 5
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 32,
+        "fields": {
+            "name": "Jam",
+            "stock": 15
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 33,
+        "fields": {
+            "name": "Milk",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 34,
+        "fields": {
+            "name": "Yeast",
+            "stock": 10
+        }
+    },
+    {
+        "model": "food.ingredient",
+        "pk": 35,
+        "fields": {
+            "name": "Butter",
+            "stock": 20
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 1,
+        "fields": {
+            "name": "Pierogi",
+            "category": 1,
+            "ingredients": [1, 2, 3, 4, 5, 6, 7]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 2,
+        "fields": {
+            "name": "Bigos",
+            "category": 1,
+            "ingredients": [8, 9, 10, 11, 12, 13, 14, 15, 16]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 3,
+        "fields": {
+            "name": "Żurek",
+            "category": 1,
+            "ingredients": [17, 18, 19, 14, 20, 21, 22]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 4,
+        "fields": {
+            "name": "Kotlet Schabowy",
+            "category": 2,
+            "ingredients": [10, 2, 3, 23, 24]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 5,
+        "fields": {
+            "name": "Kompot",
+            "category": 3,
+            "ingredients": [26, 27, 22]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 6,
+        "fields": {
+            "name": "Kefir",
+            "category": 3,
+            "ingredients": [33, 34]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 7,
+        "fields": {
+            "name": "Żołądkowa Gorzka",
+            "category": 3,
+            "ingredients": [25, 26, 27]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 8,
+        "fields": {
+            "name": "Sernik",
+            "category": 4,
+            "ingredients": [28, 27, 2, 35, 29, 30, 31]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 9,
+        "fields": {
+            "name": "Pączki",
+            "category": 4,
+            "ingredients": [1, 2, 33, 34, 27, 35, 32]
+        }
+    },
+    {
+        "model": "food.meal",
+        "pk": 10,
+        "fields": {
+            "name": "Makowiec",
+            "category": 4,
+            "ingredients": [36, 37, 35, 27, 16]
+        }
+    }
+]

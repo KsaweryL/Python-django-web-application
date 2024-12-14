@@ -1,7 +1,7 @@
 from django.db import models
 from reservation.models import Table
 
-# Create your models here.
+# Different categories of meals
 class Meal_category(models.Model):
     name = models.CharField(max_length=100)
 
@@ -31,7 +31,7 @@ class Ingredient_category(models.Model):
 
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
-    stock = models.IntegerField()
+    stock = models.DecimalField(max_digits=5, decimal_places=2, default=1)
     measuringMethod = models.ForeignKey(
         Ingredient_MeasuringMethod, 
         on_delete=models.SET_DEFAULT,
@@ -41,7 +41,7 @@ class Ingredient(models.Model):
         # blank=True
     )
     category = models.ForeignKey(Ingredient_category, on_delete=models.SET_DEFAULT, default = 1)
-    minAmount = models.IntegerField(default=0)
+    minAmount = models.DecimalField(max_digits=5, decimal_places=2, default=1)
 
     def __str__(self):
         return self.name
@@ -55,7 +55,10 @@ class Order(models.Model):
     date = models.DateField()
     reservation = models.ForeignKey(Table, on_delete=models.CASCADE)
 
-
+# Table that links orders to specific meals ordered by the customer.
+# Allows an order to consist of multiple meals
 class Order_meal(models.Model):
     order = models.ForeignKey(Order, on_delete=models.CASCADE)
     meal = models.ForeignKey(Meal, on_delete=models.CASCADE)
+    amount = models.IntegerField(default=1)  # Make sure this field exists for the amount
+

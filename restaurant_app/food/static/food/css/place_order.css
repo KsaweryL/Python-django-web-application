@@ -1,0 +1,236 @@
+/* place_orders.css */
+
+/* Variables */
+:root {
+    --Ewa-dark-blue: #282F45;
+    --Ewa-light-yellow: #FFEFC6;
+    --Ewa-beige: #D9D9D9;
+    --Ewa-orange: #D79922;
+    --Ewa-pink: #E8B8B0;
+    --Ewa-dark-pink: #cea49d;
+    --Ewa-light-gray: #D3D3D3;
+    --Ewa-yellow: #D79922; /* Dark Yellow */
+    --Ewa-dark-orange: #D77400;
+    --Chris-piping-dark-orange: #f13c20;
+}
+
+/* General Body Styles */
+body {
+    background-color: var(--Ewa-dark-blue);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header Styles */
+.header {
+    display: flex;
+    justify-content: space-between; /* Space between title and buttons */
+    align-items: center; /* Vertically center elements */
+    background-color: transparent;
+    padding: 5px 25px;
+    max-width: 1500px; /* Adjust this to your container's max width */
+    margin: 0 auto; /* Center the header content */
+    border-bottom: 2px solid var(--Ewa-yellow); /* Yellow line */
+}
+
+
+.header .title {
+    color: var(--Ewa-light-gray);
+    font-size: 3em;
+    font-weight: bold;
+    text-decoration-color: var(--Ewa-yellow);
+    text-align: left; /* Align the title to the left */
+    margin-left: 10px; /* Use margin-left to push the title to the right */
+}
+
+
+.header .nav-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end; /* Align buttons to the right */
+    width: auto;
+    margin-right: 10px; /* Use margin-left to push the title to the right */
+}
+
+.header .nav-buttons button {
+    background-color: var(--Ewa-light-gray);
+    color: var(--Ewa-dark-blue);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration-color: var(--Ewa-yellow);
+}
+
+.header .nav-buttons button:hover {
+    background-color: var(--Ewa-orange);
+    color: var(--Ewa-light-yellow);
+}
+
+/*Container Title */
+.header-title-container {
+    display: flex;
+    justify-content: center; /* Center the content horizontally */
+    align-items: center; /* Vertically center the title */
+    width: 100%; /* Ensure the title container takes the full width */
+    margin: 20px 0; /* Add some space around the title */
+}
+
+.header-title-container h1 {
+    color: var(--Chris-piping-dark-orange);
+    font-size: 2em;
+    font-weight: bold;
+    margin: 0;
+    text-align: center; /* Center the text inside the container */
+    padding-bottom: 5px; /* Give some space between the text and the underline */
+    width: 100%; /* Ensure the underline spans the full width */
+    border-bottom: 3px solid var(--Chris-piping-dark-orange); /* Underline the text */
+}
+
+
+
+/* Container Styles */
+.container {
+    background-color: var(--Ewa-light-yellow);
+    border-radius: 50px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    color: var(--Ewa-dark-blue);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Field Styles */
+.form-field {
+    background-color: transparent;    
+    border-radius: 15px;
+    padding: 10px;
+    margin: 20px auto;
+    width: 90%;
+}
+
+/* Form Row Styles */
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.form-row p {
+    font-size: 18px;
+    margin: 0;
+    flex: 1;
+}
+
+.form-row input,
+.form-row select {
+    background-color: var(--Ewa-beige);
+    border: none;
+    border-bottom: 2px solid var(--Ewa-orange);
+    color: var(--Ewa-dark-blue);
+    font-size: 16px;
+    padding: 5px;
+    flex: 2;
+    margin-left: 10px;
+}
+
+/* Remove Button Styles */
+.remove-container {
+    display: flex;
+    align-items: center;
+    margin-right: 10px;
+}
+
+.remove-button {
+    background-color: transparent;
+    border: none;
+    color: red;
+    font-size: 20px;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.remove-button:hover {
+    color: darkred;
+}
+
+/* Order Positions Styles */
+.order-positions {
+    margin-top: 20px;
+    padding: 10px 0;
+}
+
+.order-positions-title {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: var(--Ewa-dark-blue);
+}
+
+.order-rows {
+    margin: 10px 0;
+}
+
+/* Form Button Styles */
+.form-button {
+    background-color: var(--Ewa-pink);
+    padding: 8px 20px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 25px;
+}
+
+.form-button:hover {
+    background-color: var(--Ewa-dark-pink);
+}
+
+.form-button-add-position {
+    margin-left: auto; /* Move this button to the right */
+    background-color: var(--Ewa-pink); /* Reapply the original button background */
+    padding: 8px 20px; /* Reapply the original padding */
+    border-radius: 7px; /* Keep rounded corners */
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+}
+
+.form-button-add-position:hover {
+    background-color: var(--Ewa-dark-pink); /* Reapply the hover effect */
+}
+
+
+
+/* Go Back Button Styles */
+.go-back-row {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+/* Submit Block Styles */
+.submit-block {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+
+}
+
+.submit-block-add-position {
+    display: flex;
+    justify-content: right;
+    margin-top: 20px;
+}
+
+
+/* Footer Styles */
+footer {
+    background-color: #D79922;
+    text-align: center;
+    padding: 40px;
+    font-size: 14px;
+}
