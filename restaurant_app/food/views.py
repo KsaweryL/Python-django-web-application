@@ -1,39 +1,284 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.contrib.auth.decorators import login_required
+from .models import Ingredient, Meal, Meal_ingredient, Meal_category, Table, Order, Order_meal
+from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm, PlaceOrderForm
 from django.utils import timezone
-from .models import Order, Meal, Order_meal, Table
 
-# View to display the form and handle placing an order
-def place_order_view(request, reservation_id):
-    if request.method == "POST":
-        meal_ids = request.POST.getlist('meal_ids')
+def view_food_test(request):
+    return HttpResponse("Test")
+
+
+def render_ingredients_table(request):
+
+    ingredients = Ingredient.objects.all()
+
+    # Filtering by category if a query parameter is provided
+    category_filter = request.GET.get('category')
+    if category_filter:
+        ingredients = ingredients.filter(category__name__icontains=category_filter)
+
+    # Filtering by name if a query parameter is provided
+    name_filter = request.GET.get('name')
+    if name_filter:
+        ingredients = ingredients.filter(name__icontains=name_filter)
+    
+    context = {'ingredients': ingredients}
+    return render(request, 'food/ingredients/main_view_ingredients.html', context)
+
+
+# @login_required
+def view_ingredients(request):
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+        if action == 'add-new-ingredient':
+                return redirect('add_ingredient')
+        else:
+            return render_ingredients_table(request)
+    else:
+        return render_ingredients_table(request)
+
+
+def add_ingredient(request):
+    if request.method == 'POST':
+        action = request.POST.get('action')
+
+        if action == 'goBack':
+            return redirect('view_ingredients')
+        else:
+
+            ingredients = IngredientForm(request.POST)
+
+            if ingredients.is_valid():
+                ingredients = ingredients.save(commit=False)
+                ingredients.save()
+                return redirect('view_ingredients')
+            else:
+                context = {'form': ingredients}
+                return render(request, 'food/ingredients/add.html', context)
+
+    else:
+        ingredients = IngredientForm()
+        context = {'form': ingredients}
+        return render(request, 'food/ingredients/add.html', context)
+
+
+def get_ingredient(request, id):
+    ingredient = get_object_or_404(Ingredient, id=id)
+
+    context = {'ingredient': ingredient}
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+
+        if action == 'edit':
+            return redirect('edit_ingredient',id=id)
+        elif action == 'delete':
+            # Perform the delete action
+            ingredient.delete()
+            return redirect('view_ingredients')
         
-        order = place_order(reservation_id, meal_ids)
-        
-        return redirect('order_confirmation', order_id=order.id)
-    
-    # GET requests renders the form with available meals
-    meals = Meal.objects.all()  
-    return render(request, 'place_order.html', {'meals': meals, 'reservation_id': reservation_id})
+    return render(request, 'food/ingredients/view_ingredient.html', context)
 
-# Function to create an order and associate it with meals
-def place_order(reservation_id, meal_ids):
-    reservation = Table.objects.get(id=reservation_id)
-    
-    order = Order.objects.create(
-        date=timezone.now().date(),
-        reservation=reservation
-    )
-    
-    # Link meals to the order using the Order_meal table
-    for meal_id in meal_ids:
-        meal = Meal.objects.get(id=meal_id)
-        Order_meal.objects.create(order=order, meal=meal)
-    
-    return order
 
-# View to display order confirmation after the order is placed
-def order_confirmation_view(request, order_id):
+def edit_ingredient(request, id):
+    ingredient = get_object_or_404(Ingredient, id=id)
+
+    if request.method == 'POST':
+        action = request.POST.get('action')
+
+        if action == 'save':
+            form = IngredientForm(request.POST, instance=ingredient)
+            if form.is_valid():
+                form.save()  # Save the edited news
+                return redirect('view_ingredients')  # Redirect to the news detail page
+        elif action == 'delete':
+            # Perform the delete action
+            ingredient.delete()
+            return redirect('view_ingredients')
+        elif action == 'goBack':
+            return redirect('view_ingredients')
+
+    else:
+        form = IngredientForm(instance=ingredient)
+    
+    return render(request, 'food/ingredients/edit_ingredient.html', {'form': form})
+
+def add_ingredient_category(request):
+    if request.method == 'POST':
+        form = IngredientCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('view_ingredients')
+    else:
+        form = IngredientCategoryForm()
+    return render(request, 'food/ingredients/add_ingredient_category.html', {'form': form})
+
+
+def menu(request):
+    meals = Meal.objects.all()
+    mealIngredients = Meal_ingredient.objects.all()
+    categories = Meal_category.objects.all()
+
+    category_filter = request.GET.get('category')
+
+    if category_filter:
+        if category_filter is not "None":
+            meals = meals.filter(category__id=category_filter)
+
+    print(category_filter)
+    context = {'meals': meals, 'mealIngredients': mealIngredients, 'mealCategories': categories}
+    return render(request, 'food/meals/menu.html', context)
+
+
+def addMeal(request):
+    if request.method == 'POST':
+        form = MealForm(request.POST)
+        if form.is_valid():
+            meal = form.save()
+            meal_id = meal.id
+            mealIngredients = Meal_ingredient.objects.filter(meal=meal)
+            context = {'form': form, 'mealIngredients': mealIngredients, 'id': meal_id}
+            return render(request, 'food/meals/editMeal.html', context)
+    else:
+        form = MealForm()
+    return render(request, 'food/meals/addMeal.html', {'form': form})
+
+
+def deleteMeal(request, id):
+    meal = get_object_or_404(Meal, id = id)
+    meal.delete()
+    return redirect('menu')
+
+
+def editMeal(request, id):
+    meal = get_object_or_404(Meal, id=id)
+    if request.method == 'POST':
+        form = MealForm(request.POST, instance=meal)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealForm(instance=meal)
+    mealIngredients = Meal_ingredient.objects.filter(meal=meal)
+    context = {'form': form, 'mealIngredients': mealIngredients, 'id': id}
+    return render(request, 'food/meals/editMeal.html', context)
+
+
+
+def addMealIngredient(request, id):
+    if request.method == 'POST':
+        form = MealIngredientForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        meal = get_object_or_404(Meal, id=id)
+        form = MealIngredientForm(initial={'meal': meal})
+    return render(request, 'food/meals/addMealIngredient.html', {'form': form, 'id': id})
+
+
+def editMealIngredient(request, id):
+    mealIngredient = get_object_or_404(Meal_ingredient, id=id)
+    if request.method == 'POST':
+        form = MealIngredientForm(request.POST, instance=mealIngredient)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealIngredientForm(instance=mealIngredient)
+    context = {'form': form, 'id': id}
+    return render(request, 'food/meals/editMealIngredient.html', context)
+
+
+def deleteMealIngredient(request, id):
+    mealIngredient = get_object_or_404(Meal_ingredient, id = id)
+    mealIngredient.delete()
+    return redirect('menu')
+
+
+def addMealCategory(request):
+    if request.method == 'POST':
+        form = MealCategoryForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('menu')
+    else:
+        form = MealCategoryForm()
+    return render(request, 'food/meals/addMealCategory.html', {'form': form})
+
+
+
+#===========================================================
+
+
+def place_order(request):
+    categories = Meal_category.objects.all()
+    meals = Meal.objects.all()
+    tables = Table.objects.all()
+
+    if request.method == 'POST':
+        print("POST request received")
+        # Handle form submission
+        table_id = request.POST.get('table')
+        category_ids = request.POST.getlist('category[]')
+        meal_ids = request.POST.getlist('meal[]')
+        amounts = request.POST.getlist('amount[]')
+
+        # Check if all the necessary data is received
+        print(f"Table ID: {table_id}")
+        print(f"Category IDs: {category_ids}")
+        print(f"Meal IDs: {meal_ids}")
+        print(f"Amounts: {amounts}")
+
+        if table_id and category_ids and meal_ids and amounts:
+            try:
+                # Create Order instance with the correct Table object
+                table = Table.objects.get(id=table_id)
+                order = Order(reservation=table, date=timezone.now())
+                order.save()
+
+                # Create Order_meal instances based on submitted data
+                for category_id, meal_id, amount in zip(category_ids, meal_ids, amounts):
+                    meal = Meal.objects.get(id=meal_id)
+                    Order_meal.objects.create(
+                        order=order,
+                        meal=meal,
+                        amount=amount
+                    )
+
+                print(f"Order ID {order.id} created successfully!")
+                
+                # Redirect to order success page or order summary
+                return redirect('order_success', order_id=order.id)
+            except Table.DoesNotExist:
+                print(f"Table with ID {table_id} does not exist.")
+                # Handle the error gracefully here
+                return render(request, 'food/orders/place_order.html', {
+                    'categories': categories,
+                    'meals': meals,
+                    'tables': tables,
+                    'error': "Selected table not found.",
+                })
+        else:
+            print("Form data incomplete. Check the form.")
+            return render(request, 'food/orders/place_order.html', {
+                'categories': categories,
+                'meals': meals,
+                'tables': tables,
+                'error': "Form data is incomplete.",
+            })
+    else:
+        # If it's a GET request, render the order page
+        return render(request, 'food/orders/place_order.html', {
+            'categories': categories,
+            'meals': meals,
+            'tables': tables,
+        })
+
+
+def order_success(request, order_id):
     order = Order.objects.get(id=order_id)
-    meals_in_order = Order_meal.objects.filter(order=order)
-    return render(request, 'order_confirmation.html', {'order': order, 'meals': meals_in_order})
+    order_meals = Order_meal.objects.filter(order=order)
+    return render(request, 'food/orders/order_success.html', {'order': order, 'order_meals': order_meals})

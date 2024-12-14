@@ -1,0 +1,73 @@
+{% load static%}
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polish'ed</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="{% static 'script.js' %}" defer></script>
+</head>
+<body>
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <button id="closePopup" class="close">&times;</button>
+        <h2>Reserve a table</h2>
+        <hr>
+        <p>To reserve a table, please call us:</p>
+        <p><strong>Phone number: 333 222 111</strong></p>
+
+        <div class="opening-hours">
+            <div class="hours-title">OPENING HOURS</div>
+            <div class="hours-content">
+                <p><strong>Monday - Saturday:</strong> 13:00 - 23:00</p>
+                <p><strong>Sunday:</strong> 15:00 - 23:00</p>
+            </div>
+        </div>        
+    </div>
+</div>
+
+<header class="first" style="background-image: url('{% static 'pierogi.jpg' %}');">
+        <h1 class="logo">Polish'ed</h1>
+        <nav class="nav-bar">
+            <ul>
+                <li><a href="/menu">Menu</a></li>
+                <li><a href="" id="contactButton">Contact</a></li>
+                <li><a href="/login">Log in</a></li>
+            </ul>
+        </nav>
+        <div class="first-text">
+            <h1>Welcome to <span class="highlight">Polish'ed</span></h1>
+            <p>Best cuisine in the world!</p>
+        </div>
+        <div class="first-buttons">
+            <button class="left-button"><a href="/menu">See the Menu</a></button>
+            <button class="right-button"><a href="#">Reserve a table</a></button> <!--TO CHANGE-->
+        </div>
+     </header>
+
+    <main>
+        <section class="second">
+            <div class="second-content">
+                <img src="{% static 'vegetables.jpg'%}" alt="Fresh vegetables" class="second-img">
+                <img src="{% static 'chef.jpg'%}" alt="Chef cooking" class="second-img">
+                <div class="second-text">
+                    <h2>About us</h2>
+                    <p>We are a crew of friends who love the taste of Polish cuisine. Because of that we decided to share our passion for food with you! Come to our restaurant and experience the true taste of Poland!</p>
+                </div>
+            </div>
+        </section>
+	
+        <section class="third">
+	<div class="line"></div>
+            <h2>Layout of our restaurant</h2>
+            <div class="third">
+                <img src="{% static 'restaurant-layout.jpg'%}" alt="Fresh vegetables">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Designed by: the best team ever!</p>
+    </footer>
+</body>
+</html>

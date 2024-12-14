@@ -1,0 +1,60 @@
+{% load static %}
+{% load bootstrap5 %}
+{% bootstrap_css %}
+{% bootstrap_javascript %}
+<link rel="stylesheet" href="{% static 'forms.css'%}">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+
+<h1>Add meals</h1>
+
+<div class="container">
+    <div class="row go-back-row">
+        <button class="form-button go-back-button" onclick="window.location.href = '/food/menu/';">Go back</button>
+    </div>
+
+    <form action="/food/menu/add-meal/" method="post">
+        {% csrf_token %}
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Choose a name:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.name }}
+            </div>           
+        </div>
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Write a description:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.description }}
+            </div>           
+        </div>
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Choose a category:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.category }}
+            </div>           
+        </div>
+
+        <div class="row form-field">
+            <div class="col-md-4 text-col">
+                <p>Write a price:</p>
+            </div>
+            <div class="col-md-8 input-col">
+                {{ form.price }}
+            </div>           
+        </div>
+
+        <!-- {{ form }} -->
+        <div class="row submit-block">
+            <input class="form-button submit-button" type="submit" value="Submit">
+        </div>
+
+    </form>
+</div>

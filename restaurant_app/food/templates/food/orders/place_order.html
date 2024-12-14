@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'food/css/place_order.css' %}?v=1">
+    <script src="{% static 'food/js/place_order.js' %}"></script>
+    <title>Place an Order</title>
+</head>
+
+<body>
+    <div class="header">
+        <div class="title">Polish'ed</div>
+        <div class="nav-buttons">
+            <button>Ingredients</button>
+            <button>Menu</button>
+            <button>Log out</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header-title-container">            
+            <h1>Place an Order</h1>
+        </div>
+
+        <!-- Table Input -->
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-field">
+                <div class="form-row">
+                    <p>Choose a table:</p>
+                    <select name="table" class="table-select" id="table-select">
+                        <option value="">Select Table</option>
+                        {% for table in tables %}
+                            <option value="{{ table.id }}">{{ table.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <!-- Order Positions -->
+            <div class="order-positions">
+                <div class="order-positions-title">Order positions</div>
+                <div class="order-rows" id="order-rows">
+                    <div class="order-row">
+                        <div class="form-row">
+                            <div class="remove-container">
+                                <button type="button" class="remove-button" onclick="removeOrderPosition(this)">&#10006;</button>
+                            </div>
+                            <p>Choose a category:</p>
+                            <select name="category[]" class="category-select" onchange="filterMeals(this)">
+                                <option value="">Select Category</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}">{{ category.name }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <p>Choose a meal:</p>
+                            <select name="meal[]" class="meal-select">
+                                <option value="">Select Meal</option>
+                                {% for meal in meals %}
+                                    <option value="{{ meal.id }}" data-category="{{ meal.category.id }}">{{ meal.name }}</option>
+                                {% endfor %}
+                            </select>
+
+                            <p>Amount:</p>
+                            <input type="number" placeholder="0" name="amount[]" min="1" value="1">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="submit-block-add-position">
+                <button type="button" class="form-button-add-position" onclick="addOrderPosition()">Add position</button>
+            </div>
+
+            <div class="submit-block">
+                <button class="form-button" type="submit">Place an order</button>
+                <button class="form-button" type="button" onclick="discardOrder()">Discard order</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Designed by: the best team ever!</p>
+    </footer>
+
+    <script>
+        function addOrderPosition() {
+            let newRow = document.createElement('div');
+            newRow.classList.add('order-row');
+            newRow.innerHTML = `
+                <div class="form-row">
+                    <div class="remove-container">
+                        <button type="button" class="remove-button" onclick="removeOrderPosition(this)">&#10006;</button>
+                    </div>
+                    <p>Choose a category:</p>
+                    <select name="category[]" class="category-select" onchange="filterMeals(this)">
+                        <option value="">Select Category</option>
+                        {% for category in categories %}
+                            <option value="{{ category.id }}">{{ category.name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <p>Choose a meal:</p>
+                    <select name="meal[]" class="meal-select">
+                        <option value="">Select Meal</option>
+                        {% for meal in meals %}
+                            <option value="{{ meal.id }}" data-category="{{ meal.category.id }}">{{ meal.name }}</option>
+                        {% endfor %}
+                    </select>
+
+                    <p>Amount:</p>
+                    <input type="number" placeholder="0" name="amount[]" min="1" value="1">
+                </div>
+            `;
+            document.getElementById('order-rows').appendChild(newRow);
+        }
+
+        function removeOrderPosition(button) {
+            let row = button.closest('.order-row');
+            row.remove();
+        }
+
+        function filterMeals(categorySelect) {
+            let selectedCategoryId = categorySelect.value;
+            let mealSelect = categorySelect.closest('.order-row').querySelector('.meal-select');
+            let meals = mealSelect.querySelectorAll('option');
+            meals.forEach(meal => {
+                if (selectedCategoryId === "" || meal.dataset.category == selectedCategoryId) {
+                    meal.style.display = 'block';
+                } else {
+                    meal.style.display = 'none';
+                }
+            });
+            if (selectedCategoryId === "") {
+                mealSelect.value = "";
+            }
+        }
+
+        function discardOrder() {
+            document.getElementById('order-rows').innerHTML = '';
+        }
+
+        document.querySelectorAll('.category-select').forEach(select => {
+            select.addEventListener('change', function() {
+                filterMeals(this);
+            });
+            filterMeals(select);
+        });
+    </script>
+</body>
+</html>
+
+

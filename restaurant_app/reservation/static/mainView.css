@@ -1,0 +1,157 @@
+:root {
+    --Ewa-dark-blue: #282F45;
+  }
+  
+
+body{
+    background-color: var(--Ewa-dark-blue);
+}
+
+h1 {
+    color:  #FFEFC6;
+    text-align: center;
+}
+
+.container {
+    background-color: #FFEFC6;
+    border-radius: 50px;
+    padding-top: 20px;
+
+    .table-container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 10px;
+
+        .table-for-2 {
+            background-color: var(--Ewa-dark-blue);
+            height: auto;
+            width: 50%;
+            border-radius: 25px;
+            aspect-ratio: 1 / 1;
+            padding: 30px 0;
+            max-height: 70%;
+
+            p {
+                text-align: center;
+                color: white;
+            }
+        }
+    
+        .table-for-4 {
+            background-color: var(--Ewa-dark-blue);
+            height: auto;
+            width: 70%;
+            border-radius: 25px;
+            aspect-ratio: 1 / 1;
+            padding: 43px 0;
+            max-height: 80%;
+
+            p {
+                text-align: center;
+                color: white;
+            }
+        }
+    }
+
+    .link {
+        background-color: #C5CBE3; 
+        color:  var(--Ewa-dark-blue);
+        width: fit-content;
+        border: none !important;
+        padding: 0px 10px;
+        border-radius: 8px;
+
+        &:hover {
+            background-color: #989eb7;
+        }
+
+        &.add-table-btn{
+            padding: 4px 10px;
+            background-color: #D79922;
+
+            &:hover {
+                background-color: #ba831e;
+            }
+        }        
+    }
+
+    .link-2 {
+        background-color: #F13C20; 
+        color:  white;
+        width: fit-content;
+        padding: 0px 10px;
+        border: none;
+        border-radius: 5px;
+        margin-bottom: 5px;
+        font-size: 12px;
+        margin: auto;
+        margin-top: 5px;
+
+        &:hover {
+            background-color: #d6341b;
+        }
+    }
+
+    .date-row {
+        border-top: solid;
+        border-width: 4px;
+        border-color: var(--Ewa-dark-blue);
+    }
+
+    .reservation-row {
+        border-top: solid;
+        border-width: 2px;
+        border-color: var(--Ewa-dark-blue);
+    }
+
+    .add-reservation-btn {
+        float: right !important;
+        margin-bottom: 10px;
+    }
+
+    .marleft {
+        margin-left: 80px;
+    }
+
+    .date-block {
+        text-align: center;
+
+        p {
+            margin-bottom: 5px;
+        }
+    }
+
+    .link-cont {
+        overflow: hidden;
+    }
+
+    .date-text-col {
+        margin-right: -20px;
+        padding-left: 0px;
+
+        p {
+            margin-bottom: 5px;
+            font-size: 20px;
+        }
+    }
+
+    .marrig {
+        margin-right: 20px;
+        margin-bottom: 30px;
+    }
+
+    .arrow-cont {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: fit-content;
+        padding: 0px;
+    }
+
+    .button-holder {
+        width: fit-content;
+        height: fit-content;
+    }
+
+}
