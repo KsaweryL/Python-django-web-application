@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from .models import Ingredient, Meal, Meal_ingredient, Meal_category, Table, Order, Order_meal
+from home.models import Message
 from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm, PlaceOrderForm
 from django.utils import timezone
 
@@ -247,6 +248,24 @@ def place_order(request):
                         meal=meal,
                         amount=amount
                     )
+                    meal_ingredients = Meal_ingredient.objects.filter(meal=meal)
+                    for meal_ingredient in meal_ingredients:
+                        ingredient = meal_ingredient.ingredient
+                        if ingredient.stock - meal_ingredient.amount*int(amount) < 0:
+                            print("Ingredient problem.")
+                            return render(request, 'food/orders/place_order.html', {
+                                'categories': categories,
+                                'meals': meals,
+                                'tables': tables,
+                                'error': "Not enough of: " + ingredient.name + ", for: " + meal.name,
+                            })
+                        ingredient.stock = ingredient.stock - meal_ingredient.amount*int(amount)
+                        if ingredient.stock <= ingredient.minAmount:
+                            message = Message(message="Low level of:" + ingredient.name, has_been_read=False)
+                            message.save()
+                        # Ksawery Jonasz
+                        ingredient.save()
+
 
                 print(f"Order ID {order.id} created successfully!")
                 

@@ -31,7 +31,7 @@ class Ingredient_category(models.Model):
 
 class Ingredient(models.Model):
     name = models.CharField(max_length=100)
-    stock = models.IntegerField()
+    stock = models.DecimalField(max_digits=5, decimal_places=2, default=1)
     measuringMethod = models.ForeignKey(
         Ingredient_MeasuringMethod, 
         on_delete=models.SET_DEFAULT,
@@ -41,7 +41,7 @@ class Ingredient(models.Model):
         # blank=True
     )
     category = models.ForeignKey(Ingredient_category, on_delete=models.SET_DEFAULT, default = 1)
-    minAmount = models.IntegerField(default=0)
+    minAmount = models.DecimalField(max_digits=5, decimal_places=2, default=1)
 
     def __str__(self):
         return self.name
