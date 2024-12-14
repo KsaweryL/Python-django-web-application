@@ -240,6 +240,8 @@ def place_order(request):
                 order = Order(reservation=table, date=timezone.now())
                 order.save()
 
+                order_id = order.id
+
                 # Create Order_meal instances based on submitted data
                 for category_id, meal_id, amount in zip(category_ids, meal_ids, amounts):
                     meal = Meal.objects.get(id=meal_id)
@@ -252,6 +254,8 @@ def place_order(request):
                     for meal_ingredient in meal_ingredients:
                         ingredient = meal_ingredient.ingredient
                         if ingredient.stock - meal_ingredient.amount*int(amount) < 0:
+                            order = Order.objects.get(id = order_id)
+                            order.delete()
                             print("Ingredient problem.")
                             return render(request, 'food/orders/place_order.html', {
                                 'categories': categories,
