@@ -234,3 +234,9 @@ footer {
     padding: 40px;
     font-size: 14px;
 }
+
+.form-row {
+    p {
+        padding-left: 8px;
+    }
+}
