@@ -15,10 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (window.location.pathname === '/') {
-        showPopup();
-    }
-
     if (contactButton) {
         contactButton.addEventListener('click', (event) => {
             event.preventDefault();

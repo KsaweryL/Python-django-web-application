@@ -1,6 +1,44 @@
 
 {% load static%}
-<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    <script src="{% static 'script.js' %}" defer></script>
+</head>
+<body class="login-body">
+    <div class="login-container">
+        <!-- Left Section with Image -->
+        <div class="image-section">
+            <img src="{% static 'food.jpg' %}" alt="Restaurant Food">
+        </div>
+
+        <!-- Right Section with Login Form -->
+        <div class="form-section">
+            <div class="login-card">
+                <h1>Welcome to the <span class="highlight">Restaurant</span> Management System</h1>
+                <form action="#" method="POST">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter your username">
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="login-button">log in</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+<footer>
+    <p>Designed by: the best team ever!</p>
+</footer>
+</html>
+<!--
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +55,7 @@
                 <li><a href="{% url 'home:index' %}">Home</a></li>
             </ul>
         </nav>
-        <div class="first-text"> <!--change class MAYBE-->
+        <div class="first-text">
             <form method="POST" action="">
                 {% csrf_token %}
                 <label for="username"><b>Username:</b></label>
@@ -47,4 +85,4 @@
      <footer>
         <p>Designed by: the best team ever!</p>
     </footer>
-</body>
+</body>-->

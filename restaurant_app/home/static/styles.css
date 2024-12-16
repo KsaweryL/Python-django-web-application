@@ -363,3 +363,108 @@ footer {
     color: red; 
 }
 
+/* General Body Styling */
+.login-body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #4056A1; /* Dark blue outer background */
+    font-family: Arial, sans-serif;
+}
+
+/* Container */
+.login-container {
+    display: flex;
+    width: 90%; /* Make the container wider */
+    height: 700px; /* Increase the height to show the full image */
+    background: linear-gradient(to bottom, #c9ab51, #D79922); /* Gold gradient background */
+    border-radius: 10px;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Left Image Section */
+.image-section {
+    flex: 1; /* Equal width for both sections */
+    background-color: #fff;
+    overflow: hidden; /* Ensure no overflow if the image is stretched */
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure the image covers the whole section */
+    display: block;
+}
+
+/* Right Form Section */
+.form-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Card */
+.login-card {
+    background-color: #EFE2BA;
+    border-radius: 10px;
+    padding: 30px 40px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+}
+
+/* Heading */
+.login-card h1 {
+    font-size: 24px;
+    color: #F13C20;
+    margin-bottom: 20px;
+}
+
+.login-card .highlight {
+    color: #F13C20;
+    font-weight: bold;
+}
+
+/* Input Groups */
+.input-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    color: #F13C20;
+    margin-bottom: 5px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Submit Button */
+.login-button {
+    width: 100%;
+    padding: 10px;
+    background-color: #4056A1; /* Dark blue button */
+    color: #fff;
+    font-size: 16px;
+    text-transform: lowercase;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.login-button:hover {
+    background-color: #35457A; /* Slightly darker blue */
+}
