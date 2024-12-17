@@ -10,12 +10,7 @@ def index(request):
 def menu(request):
     categories = Meal_category.objects.prefetch_related('meal_set')
     return render(request, 'menu.html', {'categories': categories})
-"""
-def menu_category(request, category_id):
-    if request.method == "GET":
-        meals = FoodMeal.objects.filter(category_id=category_id).values('name', 'description', 'price')
-        return JsonResponse(list(meals), safe=False)
-"""
+
 def loginfun(request):
     if request.method == 'POST':
         username = request.POST.get('username')

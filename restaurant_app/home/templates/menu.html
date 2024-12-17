@@ -69,6 +69,13 @@
                     </div>
                     <div class="menu-item-description">
                         <p>{{ meal.description }}</p>
+                    
+                        <div class="menu-item-ingredients">
+                        <p><strong>Ingredients:</strong> 
+                            {% for meal_ingredient in meal.meal_ingredient_set.all %}
+                                {{ meal_ingredient.ingredient.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </div>
                     </div>
                 </div>
                 {% endfor %}
