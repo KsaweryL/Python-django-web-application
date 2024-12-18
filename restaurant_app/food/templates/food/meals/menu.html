@@ -10,9 +10,10 @@
     <div class="line"></div>
     <nav class="nav-bar">
         <ul>
+            <li><a href="{% url 'place_order' %}">Orders</a></li>
             <li><a href="{% url 'view_ingredients' %}">Ingredients</a></li>
             <li><a href="{% url 'mainView' %}">Reservation</a></li>
-            <li><a href="{% url 'home:index' %}">Main page</a></li>
+            <!-- <li><a href="{% url 'home:index' %}">Main page</a></li> -->
             <li><a href="{% url 'home:logout' %}">Log out</a></li>
         </ul>
     </nav>
