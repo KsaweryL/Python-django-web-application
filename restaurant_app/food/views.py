@@ -1,8 +1,10 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
-from .models import Ingredient, Meal, Meal_ingredient, Meal_category
-from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm
+from .models import Ingredient, Meal, Meal_ingredient, Meal_category, Table, Order, Order_meal
+from home.models import Message
+from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm, PlaceOrderForm
+from django.utils import timezone
 
 # Create your views here.
 @login_required(login_url="/login")
@@ -231,3 +233,100 @@ def addMealCategory(request):
     else:
         form = MealCategoryForm()
     return render(request, 'food/meals/addMealCategory.html', {'form': form})
+
+
+
+#===========================================================
+
+
+def place_order(request):
+    categories = Meal_category.objects.all()
+    meals = Meal.objects.all()
+    tables = Table.objects.all()
+
+    if request.method == 'POST':
+        print("POST request received")
+        # Handle form submission
+        table_id = request.POST.get('table')
+        category_ids = request.POST.getlist('category[]')
+        meal_ids = request.POST.getlist('meal[]')
+        amounts = request.POST.getlist('amount[]')
+
+        # Check if all the necessary data is received
+        print(f"Table ID: {table_id}")
+        print(f"Category IDs: {category_ids}")
+        print(f"Meal IDs: {meal_ids}")
+        print(f"Amounts: {amounts}")
+
+        if table_id and category_ids and meal_ids and amounts:
+            try:
+                # Create Order instance with the correct Table object
+                table = Table.objects.get(id=table_id)
+                order = Order(reservation=table, date=timezone.now())
+                order.save()
+
+                order_id = order.id
+
+                # Create Order_meal instances based on submitted data
+                for category_id, meal_id, amount in zip(category_ids, meal_ids, amounts):
+                    meal = Meal.objects.get(id=meal_id)
+                    Order_meal.objects.create(
+                        order=order,
+                        meal=meal,
+                        amount=amount
+                    )
+                    meal_ingredients = Meal_ingredient.objects.filter(meal=meal)
+                    for meal_ingredient in meal_ingredients:
+                        ingredient = meal_ingredient.ingredient
+                        if ingredient.stock - meal_ingredient.amount*int(amount) < 0:
+                            order = Order.objects.get(id = order_id)
+                            order.delete()
+                            print("Ingredient problem.")
+                            return render(request, 'food/orders/place_order.html', {
+                                'categories': categories,
+                                'meals': meals,
+                                'tables': tables,
+                                'error': "Not enough of: " + ingredient.name + ", for: " + meal.name,
+                            })
+                        ingredient.stock = ingredient.stock - meal_ingredient.amount*int(amount)
+                        if ingredient.stock <= ingredient.minAmount:
+                            message = Message(message="Low level of:" + ingredient.name, has_been_read=False)
+                            message.save()
+                        # Ksawery Jonasz
+                        ingredient.save()
+
+
+                print(f"Order ID {order.id} created successfully!")
+                
+                # Redirect to order success page or order summary
+                return redirect('order_success', order_id=order.id)
+            except Table.DoesNotExist:
+                print(f"Table with ID {table_id} does not exist.")
+                # Handle the error gracefully here
+                return render(request, 'food/orders/place_order.html', {
+                    'categories': categories,
+                    'meals': meals,
+                    'tables': tables,
+                    'error': "Selected table not found.",
+                })
+        else:
+            print("Form data incomplete. Check the form.")
+            return render(request, 'food/orders/place_order.html', {
+                'categories': categories,
+                'meals': meals,
+                'tables': tables,
+                'error': "Form data is incomplete.",
+            })
+    else:
+        # If it's a GET request, render the order page
+        return render(request, 'food/orders/place_order.html', {
+            'categories': categories,
+            'meals': meals,
+            'tables': tables,
+        })
+
+
+def order_success(request, order_id):
+    order = Order.objects.get(id=order_id)
+    order_meals = Order_meal.objects.filter(order=order)
+    return render(request, 'food/orders/order_success.html', {'order': order, 'order_meals': order_meals})
