@@ -288,11 +288,16 @@ footer {
     justify-content: space-between;
     padding: 15px 0;
     align-items: flex-start;
+
+    &.not_accessible{
+        color:rgba(216, 205, 205, 0.826);
+    }
 }
 
 .menu-item-title {
     font-size: 18px;
     margin-bottom: 5px;
+    text-align: left;
 }
 
 .menu-item-title h3 {
@@ -306,11 +311,15 @@ footer {
 
 .menu-item-description {
     flex: 2;
-    margin-left: 40px;
+    /* margin-left: 40px; */
     font-size: 16px;
     line-height: 1.5;
     margin-top: -15px;
     padding-top: 0;
+
+    &.not_accessible{
+        margin-left: 0px;
+    }
 }
 .menu-item-ingredients {
     margin-left: 40px;
@@ -319,6 +328,13 @@ footer {
     margin-top: 5px;
     flex-wrap: wrap;
     gap: 10px;
+}
+
+.menu-item-title .not_accessible_info{
+    font-size: 1.1em; 
+    text-align: left; 
+    width: 100%;
+    margin-top: 10px;
 }
 
 /*Login page*/
