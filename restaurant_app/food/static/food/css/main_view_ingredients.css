@@ -61,7 +61,10 @@ footer {
     padding: 20px;
     font-size: 16px;
     margin-top: 20px;
+    position: relative;
+    margin-top: 0px;
     bottom: 0;
+    top: 50;
     width: 100%;
 } 
 

@@ -11,15 +11,29 @@
     <title>Place an Order</title>
 </head>
 
+<header class="first">
+    <h1 class="logo">Polish'ed</h1>
+    <div class="line"></div>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="{% url 'view_ingredients' %}">Ingredients</a></li>
+            <li><a href="{% url 'mainView' %}">Reservation</a></li>
+            <li><a href="{% url 'home:index' %}">Main page</a></li>
+            <li><a href="{% url 'home:logout' %}">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+
 <body>
-    <div class="header">
+    <!-- old header -->
+    <!-- <div class="header">
         <div class="title">Polish'ed</div>
         <div class="nav-buttons">
             <button>Ingredients</button>
             <button>Menu</button>
             <button>Log out</button>
         </div>
-    </div>
+    </div> -->
 
     <div class="container">
         <div class="header-title-container">            

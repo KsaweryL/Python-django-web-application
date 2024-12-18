@@ -10,7 +10,9 @@
     <div class="line"></div>
     <nav class="nav-bar">
         <ul>
+            <li><a href="{% url 'mainView' %}">Reservation</a></li>
             <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'home:index' %}">Main page</a></li>
             <li><a href="{% url 'home:logout' %}">Log out</a></li>
         </ul>
     </nav>
@@ -93,8 +95,12 @@
         {% csrf_token %}
         <button class="link add-new-ingredient-btn" type="submit" name="action" value="add-new-ingredient">Add new ingredient</button>
     </form>
+
+
 </div>
+
 <footer>
     <p>Designed by: the best team ever!</p>
 </footer>
+
 </body>
