@@ -23,10 +23,6 @@ def menu(request):
             if ingredient == meal_ingredient.ingredient and ingredient.stock < meal_ingredient.amount:
                 not_accessible_meals_dir[meal_ingredient.meal] = True
 
-    for meal in meals:
-        if meal in not_accessible_meals_dir:
-            print(not_accessible_meals_dir[meal])
-
     return render(request, 'menu.html', {'categories': categories, 'not_accessible_meals_dir': not_accessible_meals_dir})
 
 def loginfun(request):
