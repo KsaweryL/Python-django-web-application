@@ -62,22 +62,42 @@
             {% for category in categories %}
             <div class="menu-category" data-category="{{ category.name }}">
                 {% for meal in category.meal_set.all %}
-                <div class="menu-item">
-                    <div class="menu-item-title">
-                        <h3>{{ meal.name }}</h3>
-                        <span>{{ meal.price }} zł</span>
-                    </div>
-                    <div class="menu-item-description">
-                        <p>{{ meal.description }}</p>
-                    
-                        <div class="menu-item-ingredients">
-                        <!--<p><strong>Ingredients:</strong></p>-->
-                            {% for meal_ingredient in meal.meal_ingredient_set.all %}
-                                {{ meal_ingredient.ingredient.name }}{% if not forloop.last %}, {% endif %}
-                            {% endfor %}
+                {% if meal in not_accessible_meals_dir %}
+                    <div class="menu-item not_accessible">
+                        <div class="menu-item-title" style="width: 15%;">
+                            <h3>{{ meal.name }}</h3>
+                            <span>{{ meal.price }} zł</span>
+                            <p class="not_accessible_info">Meal is not accessible</p>
+                        </div>
+                        <div class="menu-item-description not_accessible">
+                            <p>{{ meal.description }}</p>
+                        
+                            <div class="menu-item-ingredients">
+                            <!-- <p><strong>Ingredients:</strong></p> -->
+                                {% for meal_ingredient in meal.meal_ingredient_set.all %}
+                                    {{ meal_ingredient.ingredient.name }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </div>
                         </div>
                     </div>
-                </div>
+                {% else %}
+                    <div class="menu-item">
+                        <div class="menu-item-title" style="width: 15%;">
+                            <h3>{{ meal.name }}</h3>
+                            <span>{{ meal.price }} zł</span>
+                        </div>
+                        <div class="menu-item-description">
+                            <p>{{ meal.description }}</p>
+                        
+                            <div class="menu-item-ingredients">
+                            <p><strong>Ingredients:</strong> 
+                                {% for meal_ingredient in meal.meal_ingredient_set.all %}
+                                    {{ meal_ingredient.ingredient.name }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
                 {% endfor %}
             </div>
             {% endfor %}
