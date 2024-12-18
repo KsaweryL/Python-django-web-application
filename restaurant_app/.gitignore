@@ -1,0 +1,9 @@
+#not commit migration files
+**/migrations
+
+#do not commit database and myenv
+db.sqlite3
+myenv
+
+#we also don't want cache 
+**/__pycache__
