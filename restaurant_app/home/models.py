@@ -8,11 +8,8 @@ class Role(models.Model):
 class User_role(models.Model):
     user = models.ForeignKey(User, on_delete=models.SET_DEFAULT, default=1)
     role = models.ForeignKey(Role, on_delete=models.SET_DEFAULT, default=1)
-<<<<<<< HEAD
-=======
 
 
 class Message(models.Model):
     message = models.CharField(max_length=200, null=False, default='check stuff')
     has_been_read = models.BooleanField(null = False, default = False)
->>>>>>> main
