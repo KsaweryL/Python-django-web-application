@@ -4,9 +4,18 @@
 {% bootstrap_javascript %}
 <link rel="stylesheet" href="{% static 'mainView.css'%}">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-
+<header class="first">
+    <h1 class="logo">Polish'ed</h1>
+    <div class="line"></div>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="/food/ingredients">Ingredients</a></li>
+            <li><a href="/food/menu">Menu</a></li>
+            <li><a href="{% url 'home:logout' %}">Log out</a></li>
+        </ul>
+    </nav>
+</header>
 <h1>Reservation Management System</h1>
-
 <div class="container">
     <div class = "marleft button-holder" onclick="window.location.href = '/reservation/addTable/';">
         <button class = "link add-table-btn">add table</button>
@@ -80,4 +89,6 @@
         </div>
     {% endfor %}
 </div>
-
+<footer>
+    <p>Designed by: the best team!</p>
+</footer>

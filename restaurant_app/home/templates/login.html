@@ -1,6 +1,64 @@
-
 {% load static%}
-<html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<header class="first">
+    <h1 class="logo">Polish'ed</h1>
+    <div class="line"></div>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="{% url 'home:index' %}">Home</a></li>
+        </ul>
+    </nav>
+<body class="login-body">
+    <div class="login-container">
+        <!-- Left Section with Image -->
+        <div class="image-section">
+            <img src="{% static 'food.jpg' %}" alt="Restaurant Food">
+        </div>
+
+        <!-- Right Section with Login Form -->
+        <div class="form-section">
+            <div class="login-card">
+                <h1>Welcome to the <b><span class="highlight">Restaurant Management System </span></b></h1>
+                <div class="login-line"></div>
+                <form method="POST" action="">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Enter username" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter password" required>
+                    </div>
+                    
+                    <button class="login-button" type="submit">Log in</button>
+                </form>
+                {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        {% if 'error' in message.tags %}
+                            <li class="error">{{ message }}</li>
+                        {% elif 'success' in message.tags %}
+                            <li class="success">{{ message }}</li>
+                        {% endif %}
+                    {% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</header>
+
+</html>
+<!--
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,10 +72,10 @@
         <h1 class="logo">Polish'ed</h1>
         <nav class="nav-bar">
             <ul>
-                <li><a href="{% url 'index' %}">Home</a></li>
+                <li><a href="{% url 'home:index' %}">Home</a></li>
             </ul>
         </nav>
-        <div class="first-text"> <!--change class MAYBE-->
+        <div class="first-text">
             <form method="POST" action="">
                 {% csrf_token %}
                 <label for="username"><b>Username:</b></label>
@@ -47,4 +105,4 @@
      <footer>
         <p>Designed by: the best team ever!</p>
     </footer>
-</body>
+</body>-->

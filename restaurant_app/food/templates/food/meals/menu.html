@@ -5,9 +5,19 @@
 <link rel="stylesheet" href="{% static 'food/css/main_view_meals.css'%}">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 
+<header class="first">
+    <h1 class="logo">Polish'ed</h1>
+    <div class="line"></div>
+    <nav class="nav-bar">
+        <ul>
+            <li><a href="{% url 'view_ingredients' %}">Ingredients</a></li>
+            <li><a href="{% url 'mainView' %}">Reservation</a></li>
+            <li><a href="{% url 'home:logout' %}">Log out</a></li>
+        </ul>
+    </nav>
+</header>
+<h2>Menu edition</h2>
 <div class="container">
-    <h2>Menu edition</h2>
-
     <form method="get">
         <div class="filter-label">
             <label class="label filter category" for="category">Chosen category:</label>
@@ -79,3 +89,6 @@
 
     <br>
 </div>
+<footer>
+    <p>Designed by: the best team ever!</p>
+</footer>

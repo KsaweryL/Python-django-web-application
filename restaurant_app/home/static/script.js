@@ -5,18 +5,14 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function showPopup() {
         if (popup) {
-            popup.style.display = 'flex';
+            popup.style.display = 'flex'; 
         }
     }
 
     function hidePopup() {
         if (popup) {
-            popup.style.display = 'none'; 
+            popup.style.display = 'none';
         }
-    }
-
-    if (window.location.pathname === '/') {
-        showPopup();
     }
 
     if (contactButton) {
