@@ -353,17 +353,3 @@ def order_success(request, order_id):
     order = Order.objects.get(id=order_id)
     order_meals = Order_meal.objects.filter(order=order)
     return render(request, 'food/orders/order_success.html', {'order': order, 'order_meals': order_meals})
-
-@csrf_exempt
-def mark_as_read(request):
-    if request.method == 'POST':
-        data = json.loads(request.body)
-        message_id = data.get('id')
-
-        try:
-            message = Message.objects.get(id=message_id)
-            message.has_been_read = True
-            message.save()
-            return JsonResponse({'success': True})
-        except Message.DoesNotExist:
-            return JsonResponse({'success': False, 'error': 'Message not found'}, status=404)
