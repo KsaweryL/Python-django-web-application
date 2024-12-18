@@ -112,7 +112,7 @@ h2 {
 
         select {
             color: var(--Ewa-dark-blue);
-            width: 85%;
+            width: 100%;
             border: none;
             border-bottom: 2px solid #D79922;
             background: #FFEFC6 !important;
