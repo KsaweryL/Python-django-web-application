@@ -16,6 +16,22 @@
     </nav>
 </header>
 <body>
+
+<!--MESSAGES-->
+    {% if message %}
+        <div class="message-container" id="message-container">
+            <h2>Unread Message</h2>
+            <div class="message-box" id="message-box">
+                <p>{{ message.message }}</p>
+            </div>
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="mark_as_read">
+                <button type="submit" class="link mark-read-btn">Mark as Read</button>
+            </form>
+        </div>
+    {% endif %}
+
 <div class="container">
     <h2>Ingredients</h2>
     <!-- Filter Forms -->

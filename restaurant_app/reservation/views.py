@@ -28,8 +28,6 @@ def mainView(request):
 
 
 def addTable(request):
-    if request.user.username != 'Admin':
-        return redirect('/reservation')
     if request.method == 'POST':
         form = TableForm(request.POST)  # Include request.FILES to handle file uploads
         if form.is_valid():
@@ -73,8 +71,6 @@ def deleteReservation(request, id):
 
 
 def editTable(request, id):
-    if request.user.username != 'Admin':
-        return redirect('/reservation')
     table = get_object_or_404(Table, id=id)
     if request.method == 'POST':
         form = TableForm(request.POST, instance=table)
@@ -89,8 +85,6 @@ def editTable(request, id):
 
 
 def deleteTable(request, id):
-    if request.user.username != 'Admin':
-        return redirect('/reservation')
     table = get_object_or_404(Table, id = id)
     table.delete()
     return redirect('/reservation/')
