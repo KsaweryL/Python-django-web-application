@@ -397,15 +397,15 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    min-height: 120vh;
     background-color: #4056A1;
     font-family: Arial, sans-serif;
     margin: 0;
 }
 
 .login-container {
-    width: 60%;
-    height:70%;
+    width: 80%;
+    height:85%;
     display: flex;
     background: linear-gradient(to bottom, #f3da91, #D79922);
     border-radius: 10px;
@@ -492,4 +492,37 @@ footer {
 
 .login-button:hover {
     background-color: #35457A;
+}
+
+.login-logo {
+    position: absolute;
+    top: 10px;
+    left: 150px;
+    font-size: 2rem;
+    opacity: 0.5;
+    color: white;
+    font-weight: bold;
+    margin: 0;
+}
+.login-nav-bar ul {
+    display: flex;
+    position: absolute;
+    top: -5px;
+    right: 150px;
+    list-style: none;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+}
+
+.login-nav-bar ul li a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    background-color: #C5CBE3;
+    background-clip: padding-box;
+    border-radius: 20px;
+    border: none;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    opacity: 0.7;
 }

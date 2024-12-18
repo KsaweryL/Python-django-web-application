@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const popup = document.getElementById('popup');
-    const contactButton = document.getElementById('contactButton');
+    const contactButtons = document.querySelectorAll('.contactButton'); // Target both buttons using class
     const closePopup = document.getElementById('closePopup');
     
     function showPopup() {
@@ -15,13 +15,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    if (contactButton) {
-        contactButton.addEventListener('click', (event) => {
+    // Loop through all buttons with class 'contactButton' and add event listener
+    contactButtons.forEach(button => {
+        button.addEventListener('click', (event) => {
             event.preventDefault();
             event.stopPropagation();
             showPopup();
         });
-    }
+    });
 
     if (closePopup) {
         closePopup.addEventListener('click', (event) => {

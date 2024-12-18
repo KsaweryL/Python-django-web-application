@@ -53,7 +53,7 @@ def logoutfun(request):
 
     """
 condition to see only by manager (this into beginning of the desired function)
-if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         messages.error(request, "You do not have permission to view this page.")
         return redirect('/')
 """

@@ -5,7 +5,8 @@ from .models import Ingredient, Meal, Meal_ingredient, Meal_category, Table, Ord
 from home.models import Message
 from .forms import IngredientForm, MealForm, MealCategoryForm, MealIngredientForm, IngredientCategoryForm, PlaceOrderForm
 from django.utils import timezone
-
+from django.views.decorators.csrf import csrf_exempt
+import json
 # Create your views here.
 @login_required(login_url="/login")
 
@@ -13,7 +14,7 @@ def view_food_test(request):
     return HttpResponse("Test")
 
 def render_ingredients_table(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     ingredients = Ingredient.objects.all()
 
@@ -30,22 +31,42 @@ def render_ingredients_table(request):
     context = {'ingredients': ingredients}
     return render(request, 'food/ingredients/main_view_ingredients.html', context)
 
-
 def view_ingredients(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
+    message = Message.objects.filter(has_been_read=False).first()
     if request.method == 'POST':
         action = request.POST.get('action')
         if action == 'add-new-ingredient':
-                return redirect('add_ingredient')
+            return redirect('add_ingredient')
+        elif action == 'mark_as_read' and message:
+            message.has_been_read = True
+            message.save()
+            return redirect('view_ingredients')
         else:
             return render_ingredients_table(request)
     else:
-        return render_ingredients_table(request)
+        ingredients = Ingredient.objects.all()
+        context = {
+            'ingredients': ingredients,
+            'message': message, 
+        }
+        return render(request, 'food/ingredients/main_view_ingredients.html', context)
 
-
+# def view_ingredients(request):
+#     if not request.user.is_superuser:
+#         return redirect('/reservation')
+#     if request.method == 'POST':
+#         action = request.POST.get('action')
+#         if action == 'add-new-ingredient':
+#                 return redirect('add_ingredient')
+#         else:
+#             return render_ingredients_table(request)
+#     else:
+#         return render_ingredients_table(request)
+    
 def add_ingredient(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     if request.method == 'POST':
         action = request.POST.get('action')
@@ -71,7 +92,7 @@ def add_ingredient(request):
 
 
 def get_ingredient(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     ingredient = get_object_or_404(Ingredient, id=id)
 
@@ -91,7 +112,7 @@ def get_ingredient(request, id):
 
 
 def edit_ingredient(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     ingredient = get_object_or_404(Ingredient, id=id)
 
@@ -116,7 +137,7 @@ def edit_ingredient(request, id):
     return render(request, 'food/ingredients/edit_ingredient.html', {'form': form})
 
 def add_ingredient_category(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     if request.method == 'POST':
         form = IngredientCategoryForm(request.POST)
@@ -129,6 +150,8 @@ def add_ingredient_category(request):
 
 @login_required(login_url="/login")
 def menu(request):
+    if not request.user.is_superuser:
+        return redirect('/reservation')
     meals = Meal.objects.all()
     mealIngredients = Meal_ingredient.objects.all()
     categories = Meal_category.objects.all()
@@ -145,7 +168,7 @@ def menu(request):
 
 
 def addMeal(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     if request.method == 'POST':
         form = MealForm(request.POST)
@@ -161,7 +184,7 @@ def addMeal(request):
 
 
 def deleteMeal(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     meal = get_object_or_404(Meal, id = id)
     meal.delete()
@@ -169,7 +192,7 @@ def deleteMeal(request, id):
 
 
 def editMeal(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     meal = get_object_or_404(Meal, id=id)
     if request.method == 'POST':
@@ -186,7 +209,7 @@ def editMeal(request, id):
 
 
 def addMealIngredient(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     if request.method == 'POST':
         form = MealIngredientForm(request.POST)
@@ -200,7 +223,7 @@ def addMealIngredient(request, id):
 
 
 def editMealIngredient(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     mealIngredient = get_object_or_404(Meal_ingredient, id=id)
     if request.method == 'POST':
@@ -215,7 +238,7 @@ def editMealIngredient(request, id):
 
 
 def deleteMealIngredient(request, id):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     mealIngredient = get_object_or_404(Meal_ingredient, id = id)
     mealIngredient.delete()
@@ -223,7 +246,7 @@ def deleteMealIngredient(request, id):
 
 
 def addMealCategory(request):
-    if request.user.username != 'Admin':
+    if not request.user.is_superuser:
         return redirect('/reservation')
     if request.method == 'POST':
         form = MealCategoryForm(request.POST)
@@ -237,7 +260,7 @@ def addMealCategory(request):
 
 
 #===========================================================
-
+@login_required(login_url="/login")
 
 def place_order(request):
     categories = Meal_category.objects.all()
@@ -330,3 +353,17 @@ def order_success(request, order_id):
     order = Order.objects.get(id=order_id)
     order_meals = Order_meal.objects.filter(order=order)
     return render(request, 'food/orders/order_success.html', {'order': order, 'order_meals': order_meals})
+
+@csrf_exempt
+def mark_as_read(request):
+    if request.method == 'POST':
+        data = json.loads(request.body)
+        message_id = data.get('id')
+
+        try:
+            message = Message.objects.get(id=message_id)
+            message.has_been_read = True
+            message.save()
+            return JsonResponse({'success': True})
+        except Message.DoesNotExist:
+            return JsonResponse({'success': False, 'error': 'Message not found'}, status=404)
