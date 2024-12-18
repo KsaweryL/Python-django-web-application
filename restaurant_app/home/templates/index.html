@@ -32,7 +32,11 @@
             <ul>
                 <li><a href="/menu">Menu</a></li>
                 <li><a href="" id="contactButton">Contact</a></li>
-                <li><a href="/login">Log in</a></li>
+                {% if user_authenticated %}
+                    <li><a href="/logout">Log out</a></li>
+                {% else %}
+                    <li><a href="/login">Log in</a></li>
+                {% endif %}
             </ul>
         </nav>
         <div class="first-text">
@@ -41,7 +45,9 @@
         </div>
         <div class="first-buttons">
             <button class="left-button"><a href="/menu">See the Menu</a></button>
-            <button class="right-button"><a href="" id="contactButton">Reserve a table</a></button>
+            {% if user_authenticated %}
+                <button class="right-button"><a href="/reservation" id="contactButton">Reserve a table</a></button>
+            {% endif %}
         </div>
      </header>
 

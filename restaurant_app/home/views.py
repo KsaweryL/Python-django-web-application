@@ -5,11 +5,20 @@ from reservation.views import mainView
 from food.models import Meal, Meal_category, Ingredient, Meal_ingredient
 
 def index(request):
-    return render(request, 'index.html')
+
+    user_authenticated = False
+    if request.user.is_authenticated:
+        user_authenticated = True
+
+    return render(request, 'index.html', {'user_authenticated': user_authenticated})
 
 def menu(request):
 
     categories = Meal_category.objects.prefetch_related('meal_set')
+
+    user_authenticated = False
+    if request.user.is_authenticated:
+        user_authenticated = True
 
     #this directory is responsible for determining whether meal should be set as "accessible" 
     # for customers in the main menu
@@ -23,7 +32,7 @@ def menu(request):
             if ingredient == meal_ingredient.ingredient and ingredient.stock < meal_ingredient.amount:
                 not_accessible_meals_dir[meal_ingredient.meal] = True
 
-    return render(request, 'menu.html', {'categories': categories, 'not_accessible_meals_dir': not_accessible_meals_dir})
+    return render(request, 'menu.html', {'categories': categories, 'not_accessible_meals_dir': not_accessible_meals_dir, 'user_authenticated': user_authenticated})
 
 def loginfun(request):
     if request.method == 'POST':
