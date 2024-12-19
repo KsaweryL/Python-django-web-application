@@ -13,7 +13,7 @@ import json
 def view_food_test(request):
     return HttpResponse("Test")
 
-def render_ingredients_table(request):
+def render_ingredients_table(request, message):
     if not request.user.is_superuser:
         return redirect('/reservation')
     ingredients = Ingredient.objects.all()
@@ -28,43 +28,28 @@ def render_ingredients_table(request):
     if name_filter:
         ingredients = ingredients.filter(name__icontains=name_filter)
     
-    context = {'ingredients': ingredients}
+    context = {'ingredients': ingredients, 'message': message,}
     return render(request, 'food/ingredients/main_view_ingredients.html', context)
 
 def view_ingredients(request):
     if not request.user.is_superuser:
         return redirect('/reservation')
     message = Message.objects.filter(has_been_read=False).first()
+
     if request.method == 'POST':
         action = request.POST.get('action')
+
         if action == 'add-new-ingredient':
             return redirect('add_ingredient')
         elif action == 'mark_as_read' and message:
             message.has_been_read = True
             message.save()
-            return redirect('view_ingredients')
+            return render_ingredients_table(request, message)
         else:
-            return render_ingredients_table(request)
+            return render_ingredients_table(request, message)
     else:
-        ingredients = Ingredient.objects.all()
-        context = {
-            'ingredients': ingredients,
-            'message': message, 
-        }
-        return render(request, 'food/ingredients/main_view_ingredients.html', context)
-
-# def view_ingredients(request):
-#     if not request.user.is_superuser:
-#         return redirect('/reservation')
-#     if request.method == 'POST':
-#         action = request.POST.get('action')
-#         if action == 'add-new-ingredient':
-#                 return redirect('add_ingredient')
-#         else:
-#             return render_ingredients_table(request)
-#     else:
-#         return render_ingredients_table(request)
-    
+        return render_ingredients_table(request, message)
+   
 def add_ingredient(request):
     if not request.user.is_superuser:
         return redirect('/reservation')
