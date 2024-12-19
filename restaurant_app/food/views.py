@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 import json
 # Create your views here.
-@login_required(login_url="/login")
+#@login_required(login_url="/login")
 
 def view_food_test(request):
     return HttpResponse("Test")
@@ -260,8 +260,7 @@ def addMealCategory(request):
 
 
 #===========================================================
-@login_required(login_url="/login")
-
+#@login_required(login_url="/login")
 def place_order(request):
     categories = Meal_category.objects.all()
     meals = Meal.objects.all()
@@ -269,63 +268,49 @@ def place_order(request):
 
     if request.method == 'POST':
         print("POST request received")
-        # Handle form submission
         table_id = request.POST.get('table')
         category_ids = request.POST.getlist('category[]')
         meal_ids = request.POST.getlist('meal[]')
         amounts = request.POST.getlist('amount[]')
 
-        # Check if all the necessary data is received
-        print(f"Table ID: {table_id}")
-        print(f"Category IDs: {category_ids}")
-        print(f"Meal IDs: {meal_ids}")
-        print(f"Amounts: {amounts}")
-
         if table_id and category_ids and meal_ids and amounts:
             try:
-                # Create Order instance with the correct Table object
                 table = Table.objects.get(id=table_id)
                 order = Order(reservation=table, date=timezone.now())
                 order.save()
 
                 order_id = order.id
+                missing_ingredient = None  # This will hold the missing ingredient if any
 
-                # Create Order_meal instances based on submitted data
+                # Check and handle stock levels
                 for category_id, meal_id, amount in zip(category_ids, meal_ids, amounts):
                     meal = Meal.objects.get(id=meal_id)
-                    Order_meal.objects.create(
-                        order=order,
-                        meal=meal,
-                        amount=amount
-                    )
                     meal_ingredients = Meal_ingredient.objects.filter(meal=meal)
+
                     for meal_ingredient in meal_ingredients:
                         ingredient = meal_ingredient.ingredient
-                        if ingredient.stock - meal_ingredient.amount*int(amount) < 0:
-                            order = Order.objects.get(id = order_id)
-                            order.delete()
-                            print("Ingredient problem.")
-                            return render(request, 'food/orders/place_order.html', {
-                                'categories': categories,
-                                'meals': meals,
-                                'tables': tables,
-                                'error': "Not enough of: " + ingredient.name + ", for: " + meal.name,
+                        required_stock = meal_ingredient.amount * int(amount)
+
+                        if ingredient.stock < required_stock:
+                            order.delete()  # Cancel order
+                            missing_ingredient = ingredient.name  # Capture the missing ingredient
+                            print(f"Not enough stock for ingredient: {ingredient.name} (Meal: {meal.name})")
+                            return render(request, 'food/orders/order_unsuccess.html', {
+                                'missing_ingredient': missing_ingredient,
+                                'meal_name': meal.name,
                             })
-                        ingredient.stock = ingredient.stock - meal_ingredient.amount*int(amount)
+
+                        ingredient.stock -= required_stock
                         if ingredient.stock <= ingredient.minAmount:
-                            message = Message(message="Low level of:" + ingredient.name, has_been_read=False)
+                            message = Message(message=f"Low level of: {ingredient.name}", has_been_read=False)
                             message.save()
-                        # Ksawery Jonasz
                         ingredient.save()
 
-
                 print(f"Order ID {order.id} created successfully!")
-                
-                # Redirect to order success page or order summary
                 return redirect('order_success', order_id=order.id)
+
             except Table.DoesNotExist:
                 print(f"Table with ID {table_id} does not exist.")
-                # Handle the error gracefully here
                 return render(request, 'food/orders/place_order.html', {
                     'categories': categories,
                     'meals': meals,
@@ -340,8 +325,9 @@ def place_order(request):
                 'tables': tables,
                 'error': "Form data is incomplete.",
             })
+
     else:
-        # If it's a GET request, render the order page
+        # Render form for GET requests
         return render(request, 'food/orders/place_order.html', {
             'categories': categories,
             'meals': meals,
@@ -349,7 +335,33 @@ def place_order(request):
         })
 
 
+
 def order_success(request, order_id):
     order = Order.objects.get(id=order_id)
     order_meals = Order_meal.objects.filter(order=order)
     return render(request, 'food/orders/order_success.html', {'order': order, 'order_meals': order_meals})
+
+
+def view_all_orders(request):
+    # Fetch all orders along with related meals through Order_meal
+    orders = Order.objects.all().prefetch_related('order_meal_set__meal')
+    
+    # Debugging output
+    for order in orders:
+        print(f"Order ID: {order.id}, Date: {order.date}")
+        for order_meal in order.order_meal_set.all():
+            print(f"Meal: {order_meal.meal.name}, Amount: {order_meal.amount}")
+
+    context = {
+        'orders': orders
+    }
+    return render(request, 'food/orders/view_all_orders.html', context)
+
+def cancel_order(request, order_id):
+    if request.method == 'POST':
+        try:
+            order = Order.objects.get(id=order_id)
+            order.delete()  # Delete the order
+        except Order.DoesNotExist:
+            pass  # Handle case if the order doesn't exist
+    return redirect('view_all_orders')  # Redirect to the orders page

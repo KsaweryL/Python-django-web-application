@@ -1,0 +1,127 @@
+/* Table Styles */
+:root {
+    --Ewa-dark-blue: #282F45;
+    --Ewa-light-yellow: #FFEFC6;
+    --Ewa-beige: #D9D9D9;
+    --Ewa-orange: #D79922;
+    --Ewa-pink: #E8B8B0;
+    --Ewa-dark-pink: #cea49d;
+    --Ewa-light-gray: #D3D3D3;
+    --Ewa-yellow: #D79922;
+    --Ewa-dark-orange: #D77400;
+    --Chris-piping-dark-orange: #f13c20;
+}
+
+/* General Body Styles */
+body {
+    background-color: var(--Ewa-dark-blue);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: var(--Ewa-light-yellow);
+}
+
+/* Modal Styling */
+.modal-content {
+    background-color: var(--Ewa-light-yellow);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background-color: var(--Ewa-dark-blue);
+    color: var(--Ewa-light-yellow);
+    border-bottom: 2px solid var(--Ewa-orange);
+    padding: 10px 20px;
+}
+
+.modal-header h5 {
+    font-size: 1.6em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.modal-footer {
+    background-color: var(--Ewa-light-yellow);
+    border-top: 2px solid var(--Ewa-orange);
+    padding: 10px;
+    text-align: center;
+}
+
+.btn {
+    background-color: var(--Ewa-pink);
+    color: var(--Ewa-dark-blue);
+    border: none;
+    border-radius: 7px;
+    padding: 12px 30px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--Ewa-dark-pink);
+    color: var(--Ewa-light-yellow);
+}
+
+/* Table Styling */
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--Ewa-light-yellow);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.order-table th, .order-table td {
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 1.1em;
+    color: var(--Ewa-dark-blue);
+}
+
+.order-table th {
+    background-color: var(--Ewa-dark-blue);
+    color: var(--Ewa-light-yellow);
+    font-weight: bold;
+    border-bottom: 2px solid var(--Ewa-orange);
+}
+
+.order-row {
+    background-color: var(--Ewa-light-yellow);
+    border-bottom: 1px solid var(--Ewa-orange);
+    transition: background-color 0.3s ease;
+}
+
+.order-row:hover {
+    background-color: var(--Ewa-beige);
+}
+
+/* X Button Styling */
+.remove-button {
+    background-color: transparent;
+    border: none;
+    color: red; /* Red color for X */
+    font-size: 24px; /* Larger font size for visibility */
+    cursor: pointer;
+    margin-right: 20px; /* Space between X and other content */
+}
+
+.remove-button:hover {
+    color: darkred; /* Darker red on hover */
+}
+
+/* Container for X Button and Order Details */
+.remove-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+/* Order Details Styling */
+.order-details {
+    flex-grow: 1;
+    margin-left: 20px;
+}
