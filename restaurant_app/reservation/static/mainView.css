@@ -135,6 +135,8 @@ h1 {
         }        
     }
 
+
+
     .link-2 {
         background-color: #F13C20; 
         color:  white;
@@ -151,6 +153,12 @@ h1 {
             background-color: #d6341b;
         }
     }
+
+    .btn-holder {
+        display: flex;
+        align-items: center;
+
+      }
 
     .date-row {
         border-top: solid;
