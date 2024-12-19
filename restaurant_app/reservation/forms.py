@@ -46,10 +46,13 @@ class ReservationForm(forms.ModelForm):
         reservations = Reservation.objects.all().filter(date=self.cleaned_data.get('date'))
 
         for reservation in reservations:
-            for i in range(end_hour-start_hour):
-                if  i + start_hour > reservation.start_hour and i + start_hour < reservation.end_hour and reservation.table == id:
+            if reservation.table == id:
+                if start_hour > reservation.start_hour and start_hour < reservation.end_hour:
                     raise forms.ValidationError("There already exists reservation for those hours")
-            
+                if end_hour > reservation.start_hour and end_hour < reservation.end_hour:
+                    raise forms.ValidationError("There already exists reservation for those hours")
+                if start_hour <= reservation.start_hour and end_hour >= reservation.end_hour:
+                    raise forms.ValidationError("There already exists reservation for those hours")
 
         return cleaned_data
     
