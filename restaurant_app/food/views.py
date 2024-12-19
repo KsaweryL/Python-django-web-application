@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 import json
 # Create your views here.
-#@login_required(login_url="/login")
+@login_required(login_url="/login")
 
 def view_food_test(request):
     return HttpResponse("Test")
@@ -260,7 +260,7 @@ def addMealCategory(request):
 
 
 #===========================================================
-#@login_required(login_url="/login")
+@login_required(login_url="/login")
 def place_order(request):
     categories = Meal_category.objects.all()
     meals = Meal.objects.all()
