@@ -18,6 +18,8 @@ urlpatterns = [
     path('menu/add-meal-category/', addMealCategory, name='addMealCategory'),
     path('place_order/',place_order, name='place_order'),
     path('order_success/<int:order_id>/', order_success, name='order_success'),
+    path('view_all_orders/', views.view_all_orders, name='view_all_orders'),  
+    path('cancel_order/<int:order_id>/', views.cancel_order, name='cancel_order'),
 ]
     
     

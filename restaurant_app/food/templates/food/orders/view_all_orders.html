@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Orders</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'food/css/view_all_orders.css' %}?v=1">
+</head>
+<body>
+    <div class="modal" id="viewAllOrdersModal" tabindex="-1" aria-labelledby="viewAllOrdersModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="viewAllOrdersModalLabel">All Orders</h5>
+                </div>
+                <div class="modal-body">
+                    <!-- Order Table -->
+                    <table class="order-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">&times;</th> <!-- X button column -->
+                                <th>Order ID</th>
+                                <th>Table</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for order in orders %}
+                            <tr class="order-row">
+                                <td>
+                                    <!-- Cancel Button (Red X) -->
+                                    <form action="{% url 'cancel_order' order.id %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="remove-button">&#10006;</button>
+                                    </form>
+                                </td>
+                                <td>{{ order.id }}</td>
+                                <td>{{ order.reservation.name }}</td>
+                                <td>{{ order.date|date:"M d, Y" }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer" style="text-align: center; width: 100%;">
+                    <a href="{% url 'place_order' %}" class="btn" style="background-color: var(--Ewa-pink); color: var(--Ewa-dark-blue);">Close</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show the modal when the page is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            var myModal = new bootstrap.Modal(document.getElementById('viewAllOrdersModal'));
+            myModal.show();
+        });
+    </script>
+</body>
+</html>
