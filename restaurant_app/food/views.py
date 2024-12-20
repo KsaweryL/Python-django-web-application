@@ -270,6 +270,11 @@ def place_order(request):
                 # Check and handle stock levels
                 for category_id, meal_id, amount in zip(category_ids, meal_ids, amounts):
                     meal = Meal.objects.get(id=meal_id)
+                    Order_meal.objects.create(
+                        order=order,
+                        meal=meal,
+                        amount=amount
+                    )
                     meal_ingredients = Meal_ingredient.objects.filter(meal=meal)
 
                     for meal_ingredient in meal_ingredients:
@@ -337,8 +342,13 @@ def view_all_orders(request):
         for order_meal in order.order_meal_set.all():
             print(f"Meal: {order_meal.meal.name}, Amount: {order_meal.amount}")
 
+    order_meals = Order_meal.objects.all()
+    meals = Meal.objects.all()
+
     context = {
-        'orders': orders
+        'orders': orders,
+        'order_meals': order_meals,
+        'meals': meals
     }
     return render(request, 'food/orders/view_all_orders.html', context)
 
